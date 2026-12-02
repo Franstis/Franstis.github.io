@@ -156,6 +156,10 @@
               "html": "<strong>WEAVE</strong> survey"
             },
             {
+              "date": "Referee",
+              "html": "<strong>Astronomy &amp; Astrophysics</strong> (A&amp;A)"
+            },
+            {
               "date": "Prize",
               "html": "<strong>STER Internationalization of Doctoral Schools</strong> (07/2022 – 09/2023)<br><span class=\"muted\">Narodowej Agencji Wymiany Akademickiej (NAWA), Poland</span>"
             }
@@ -260,7 +264,7 @@
             },
             {
               "date": "Tools",
-              "html": "Git · LaTeX· TOPCAT · DS9 · IRAF"
+              "html": "Git · LaTeX· TOPCAT"
             },
             {
               "date": "Languages",
