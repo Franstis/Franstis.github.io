@@ -15,6 +15,7 @@ The CV is expected to use the commands defined in main.tex:
   \\cventry{date}{text}
   \\talkentry{date}{event (oral|poster|ePoster)}{title}
   \\pubentry{...}{...}{...}   (skipped: the Research page comes from SciX)
+  \\pdfonlyentry{date}{text}  (skipped: shown in the PDF only, like \\cventry)
 
 Without the .tex file (for example when the CV repository could not be checked
 out), the existing data files are left untouched.

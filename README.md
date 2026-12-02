@@ -69,6 +69,8 @@ compiles the PDF behind the "Download the full CV" button.
 - Entries are read from `\cventry{date}{text}` and
   `\talkentry{date}{event (oral|poster|ePoster)}{title}` under each `\section`.
   The Publications and Talks sections become links to their own pages.
+- An entry written as `\pdfonlyentry{date}{text}` (defined in `main.tex` as
+  `\cventry`) appears in the PDF but not on the website.
 - The "Research Data & Software" section also fills Research → Codes and
   Research → Data: entries dated "Code release" go to Codes, the others
   ("Data release") to Data. A paper named as "Surname et al. 2026" in any CV
