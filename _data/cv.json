@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-03",
+  "updated": "2026-12-02",
   "sections": [
     {
       "title": "Work Experience",
@@ -120,6 +120,10 @@
           "title": null,
           "entries": [
             {
+              "date": "2026 – present",
+              "html": "<strong>LSST</strong> – Rubin Observatory Legacy Survey of Space and Time<br><span class=\"muted\">Science collaboration: Galaxies</span><br><span class=\"muted\">Data Preview 0 (DP0.2), Phase 2, 2021 – 2023 <span class=\"tag\">Delegate</span></span>"
+            },
+            {
               "date": "2025 – present",
               "html": "<strong>MOSAIC</strong> – Multi-Object Spectrograph for Astrophysics, Intergalactic-medium studies and Cosmology<br><span class=\"muted\">Science team: The Gestalt Survey</span>"
             },
@@ -134,10 +138,6 @@
             {
               "date": "2019 – present",
               "html": "<strong>VIPERS</strong> – VIMOS Public Extragalactic Redshift Survey<br><span class=\"muted\">ESO Large Program <span class=\"tag\">CO-I</span></span>"
-            },
-            {
-              "date": "2021 – 2023",
-              "html": "<strong>LSST / Rubin Observatory</strong> – Phase 2, Data Preview 0 (DP0.2)<br><span class=\"muted\">Rubin Observatory, Legacy Survey of Space and Time <span class=\"tag\">Delegate</span></span>"
             }
           ]
         }
