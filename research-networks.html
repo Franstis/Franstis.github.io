@@ -8,6 +8,37 @@ description: "Francesco Pistis's author network and paper network, computed by S
 body_class: research
 ---
 {% assign nets = site.data.networks %}{% assign scix_q = "orcid%3A" | append: site.author.orcid | append: "&amp;sort=date+desc%2Cbibcode+desc" %}
+{% assign world = site.data.world %}{% assign cmap = site.data.coauthor_countries %}{% if cmap.countries.size > 0 %}
+<section class="network" id="coauthor-map">
+  <header class="network-head">
+    <h2>Where my co-authors are <span class="count">{{ cmap.countries.size }}</span></h2>
+    <p class="chart-note">Where my co-authors are now: the darker the country, the more co-authors there.
+      Each co-author counts where they were on our most recent paper together (in both countries if they
+      had two affiliations then). From <a href="https://openalex.org">OpenAlex</a>, and for papers it does not have, from the
+      affiliations on <a href="https://www.crossref.org">Crossref</a> matched by <a href="https://ror.org">ROR</a>:
+      {{ cmap.coauthors }} co-authors on {{ cmap.papers }} of my {{ cmap.papers_total }} papers
+      (updated {{ cmap.updated }}).</p>
+  </header>
+  <div class="network-body">
+    <figure class="network-plot world-map">
+      <svg viewBox="{{ world.view }}" role="img" aria-labelledby="coauthor-map-desc">
+        <desc id="coauthor-map-desc">World map with the {{ cmap.countries.size }} countries of my co-authors highlighted: {% for c in cmap.countries %}{{ c.name }} ({{ c.coauthors }}){% unless forloop.last %}, {% endunless %}{% endfor %}.</desc>
+        <g class="world-land">{% for c in world.countries %}{% assign hit = cmap.countries | where: "id", c.id | first %}<path d="{{ c.d }}"{% if hit %} class="shade-{{ hit.shade }}" tabindex="0"{% endif %}><title>{{ c.name }}{% if hit %}: {{ hit.coauthors }} {% if hit.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ hit.papers }} {% if hit.papers == 1 %}paper{% else %}papers{% endif %}{% endif %}</title></path>{% endfor %}</g>
+        <g class="world-dots">{% for c in world.dots %}{% assign hit = cmap.countries | where: "id", c.id | first %}{% if hit %}<circle cx="{{ c.x }}" cy="{{ c.y }}" r="4" class="shade-{{ hit.shade }}" tabindex="0"><title>{{ c.name }}: {{ hit.coauthors }} {% if hit.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ hit.papers }} {% if hit.papers == 1 %}paper{% else %}papers{% endif %}</title></circle>{% endif %}{% endfor %}</g>
+      </svg>
+      <figcaption class="world-legend">Co-authors {% for s in cmap.shades %}<span><i class="key shade-{{ forloop.index }}"></i>{% if forloop.last %}{{ s }}+{% else %}{% assign next = cmap.shades[forloop.index] | minus: 1 %}{% if next == s %}{{ s }}{% else %}{{ s }}–{{ next }}{% endif %}{% endif %}</span>{% endfor %}</figcaption>
+    </figure>
+    <div class="network-side">
+      <details class="network-detail">
+        <summary class="button-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Co-authors in each country</summary>
+        {% for c in cmap.countries %}<h3><i class="key shade-{{ c.shade }}"></i>{{ c.name }} <span class="muted">{{ c.coauthors }} {% if c.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ c.papers }} {% if c.papers == 1 %}paper{% else %}papers{% endif %}</span></h3>
+        <p>{{ c.names | join: " · " }}</p>{% endfor %}
+      </details>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <p class="lead">Who I write papers with, and how my papers relate through the work they cite, as
 <a href="https://scixplorer.org/search/author_network?q={{ scix_q }}">SciX</a> draws them from my
 publication list{% if nets.updated %} (updated {{ nets.updated }}){% endif %}.</p>
@@ -41,37 +72,6 @@ publication list{% if nets.updated %} (updated {{ nets.updated }}){% endif %}.</
         <summary class="button-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Co-authors in each group</summary>
         {% for g in net.groups %}<h3><i class="key net-{{ g.key }}"></i>Group {{ g.key }} <span class="muted">{{ g.count }} co-authors · {{ g.papers }} papers</span></h3>
         <p>{% for m in g.members %}{{ m.name }} <span class="muted">({{ m.papers }})</span>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endfor %}
-      </details>
-    </div>
-  </div>
-</section>
-{% endif %}
-
-{% assign world = site.data.world %}{% assign cmap = site.data.coauthor_countries %}{% if cmap.countries.size > 0 %}
-<section class="network" id="coauthor-map">
-  <header class="network-head">
-    <h2>Where my co-authors are <span class="count">{{ cmap.countries.size }}</span></h2>
-    <p class="chart-note">Where my co-authors are now: the darker the country, the more co-authors there.
-      Each co-author counts where they were on our most recent paper together (in both countries if they
-      had two affiliations then). From <a href="https://openalex.org">OpenAlex</a>, and for papers it does not have, from the
-      affiliations on <a href="https://www.crossref.org">Crossref</a> matched by <a href="https://ror.org">ROR</a>:
-      {{ cmap.coauthors }} co-authors on {{ cmap.papers }} of my {{ cmap.papers_total }} papers
-      (updated {{ cmap.updated }}).</p>
-  </header>
-  <div class="network-body">
-    <figure class="network-plot world-map">
-      <svg viewBox="{{ world.view }}" role="img" aria-labelledby="coauthor-map-desc">
-        <desc id="coauthor-map-desc">World map with the {{ cmap.countries.size }} countries of my co-authors highlighted: {% for c in cmap.countries %}{{ c.name }} ({{ c.coauthors }}){% unless forloop.last %}, {% endunless %}{% endfor %}.</desc>
-        <g class="world-land">{% for c in world.countries %}{% assign hit = cmap.countries | where: "id", c.id | first %}<path d="{{ c.d }}"{% if hit %} class="shade-{{ hit.shade }}" tabindex="0"{% endif %}><title>{{ c.name }}{% if hit %}: {{ hit.coauthors }} {% if hit.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ hit.papers }} {% if hit.papers == 1 %}paper{% else %}papers{% endif %}{% endif %}</title></path>{% endfor %}</g>
-        <g class="world-dots">{% for c in world.dots %}{% assign hit = cmap.countries | where: "id", c.id | first %}{% if hit %}<circle cx="{{ c.x }}" cy="{{ c.y }}" r="4" class="shade-{{ hit.shade }}" tabindex="0"><title>{{ c.name }}: {{ hit.coauthors }} {% if hit.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ hit.papers }} {% if hit.papers == 1 %}paper{% else %}papers{% endif %}</title></circle>{% endif %}{% endfor %}</g>
-      </svg>
-      <figcaption class="world-legend">Co-authors {% for s in cmap.shades %}<span><i class="key shade-{{ forloop.index }}"></i>{% if forloop.last %}{{ s }}+{% else %}{% assign next = cmap.shades[forloop.index] | minus: 1 %}{% if next == s %}{{ s }}{% else %}{{ s }}–{{ next }}{% endif %}{% endif %}</span>{% endfor %}</figcaption>
-    </figure>
-    <div class="network-side">
-      <details class="network-detail">
-        <summary class="button-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Co-authors in each country</summary>
-        {% for c in cmap.countries %}<h3><i class="key shade-{{ c.shade }}"></i>{{ c.name }} <span class="muted">{{ c.coauthors }} {% if c.coauthors == 1 %}co-author{% else %}co-authors{% endif %} · {{ c.papers }} {% if c.papers == 1 %}paper{% else %}papers{% endif %}</span></h3>
-        <p>{{ c.names | join: " · " }}</p>{% endfor %}
       </details>
     </div>
   </div>

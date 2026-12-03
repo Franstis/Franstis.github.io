@@ -56,7 +56,7 @@ list of each group. The build saves SciX's replies in
 `_data/networks.json` (run it alone to redo it from the saved replies). The
 charts on both tabs share `_includes/chart.html`.
 
-Between the two networks, a world map shades countries by how many of your
+Above the two networks, a world map shades countries by how many of your
 co-authors are there now; hover a country for the counts, and open "Co-authors
 in each country" for the names. Each co-author counts only where they were on
 your most recent paper together that gives their country (in both countries if
