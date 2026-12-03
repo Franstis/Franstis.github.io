@@ -680,6 +680,20 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
 .network-detail ol { padding-left: 1.2em; }
 .network-detail li { margin: 4px 0; }
 
+/* Where my co-authors are: countries shaded by how many co-authors are there */
+.world-map { max-width: 900px; }
+.world-land path { fill: color-mix(in srgb, var(--muted) 16%, var(--surface)); stroke: var(--surface); stroke-width: 0.5; }
+.world-land .shade-1, .key.shade-1, .world-dots .shade-1 { fill: color-mix(in srgb, var(--accent) 40%, var(--surface)); background: color-mix(in srgb, var(--accent) 40%, var(--surface)); }
+.world-land .shade-2, .key.shade-2, .world-dots .shade-2 { fill: color-mix(in srgb, var(--accent) 60%, var(--surface)); background: color-mix(in srgb, var(--accent) 60%, var(--surface)); }
+.world-land .shade-3, .key.shade-3, .world-dots .shade-3 { fill: color-mix(in srgb, var(--accent) 80%, var(--surface)); background: color-mix(in srgb, var(--accent) 80%, var(--surface)); }
+.world-land .shade-4, .key.shade-4, .world-dots .shade-4 { fill: var(--accent); background: var(--accent); }
+.world-land [tabindex], .world-dots circle { outline: none; cursor: default; }
+.world-land [tabindex]:hover, .world-land [tabindex]:focus-visible,
+.world-dots circle:hover, .world-dots circle:focus-visible { stroke: var(--text); stroke-width: 1.2; }
+.world-dots circle { stroke: var(--surface); stroke-width: 1; }
+.world-legend { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 14px; }
+.world-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
 /* Search and filters (Publications, Talks) ------------------------------- */
 .filter-bar {
   display: flex;

@@ -54,6 +54,11 @@ jobs:
             python3 scripts/update_publications.py
           fi
 
+      # The map on Research → Networks: where the co-authors on those papers are
+      - name: Find the co-authors' countries (OpenAlex, Crossref, ROR)
+        continue-on-error: true
+        run: python3 scripts/coauthor_countries.py
+
       - name: Compile the CV PDF
         id: pdf
         if: steps.cv.outcome == 'success'

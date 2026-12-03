@@ -56,6 +56,20 @@ list of each group. The build saves SciX's replies in
 `_data/networks.json` (run it alone to redo it from the saved replies). The
 charts on both tabs share `_includes/chart.html`.
 
+Between the two networks, a world map shades countries by how many of your
+co-authors are there now; hover a country for the counts, and open "Co-authors
+in each country" for the names. Each co-author counts only where they were on
+your most recent paper together that gives their country (in both countries if
+they had two affiliations on it). Every build runs
+`scripts/coauthor_countries.py` after the publication list: it looks the papers
+up on OpenAlex by DOI (or arXiv DOI), which gives each author's countries and
+the date of each paper, and for papers OpenAlex lacks it matches the Crossref
+affiliations to institutions with ROR. None of these need a key. Papers found in neither
+(mostly proceedings without a DOI) are left out and listed in the build log.
+The result goes to `_data/coauthor_countries.json`. The country outlines in
+`_data/world.json` are Natural Earth's (1:110m, public domain), drawn once by
+`scripts/make_world.py`; its header says how to redo them.
+
 ## CV and talks (from Overleaf)
 
 The CV lives in Overleaf, synced to the private GitHub repository
