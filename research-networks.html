@@ -8,6 +8,10 @@ description: "Francesco Pistis's author network and paper network, computed by S
 body_class: research
 ---
 {% assign nets = site.data.networks %}{% assign scix_q = "orcid%3A" | append: site.author.orcid | append: "&amp;sort=date+desc%2Cbibcode+desc" %}
+<p class="lead">Who I write papers with, and how my papers relate through the work they cite, as
+<a href="https://scixplorer.org/search/author_network?q={{ scix_q }}">SciX</a> draws them from my
+publication list{% if nets.updated %} (updated {{ nets.updated }}){% endif %}.</p>
+
 {% assign world = site.data.world %}{% assign cmap = site.data.coauthor_countries %}{% if cmap.countries.size > 0 %}
 <section class="network" id="coauthor-map">
   <header class="network-head">
@@ -38,10 +42,6 @@ body_class: research
   </div>
 </section>
 {% endif %}
-
-<p class="lead">Who I write papers with, and how my papers relate through the work they cite, as
-<a href="https://scixplorer.org/search/author_network?q={{ scix_q }}">SciX</a> draws them from my
-publication list{% if nets.updated %} (updated {{ nets.updated }}){% endif %}.</p>
 
 {% assign net = nets.author %}{% if net %}
 <section class="network" id="author-network" data-network>
