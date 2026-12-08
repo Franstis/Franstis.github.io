@@ -73,7 +73,8 @@ NETWORK_DIR = pathlib.Path(__file__).resolve().parent.parent / "assets" / "data"
 ARXIV_URL = "https://export.arxiv.org/api/query"
 CROSSREF_URL = "https://api.crossref.org/works"
 USER_AGENT = "publication-list/1.0 (+https://franstis.github.io)"
-FIELDS = "bibcode,title,author,year,pub,volume,page,doi,identifier,doctype,property,comment,abstract"
+# data: the data products SciX links to the paper ("CDS:1", ...), for find_releases.py
+FIELDS = "bibcode,title,author,year,pub,volume,page,doi,identifier,doctype,property,comment,abstract,data"
 # Each author's ORCID, in author order ("-" when none): given by the journal,
 # claimed by the author in SciX, or matched by SciX
 ORCID_FIELDS = ("orcid_pub", "orcid_user", "orcid_other")
@@ -528,6 +529,7 @@ def entry(doc, group, bibtex):
         "ads": f"https://scixplorer.org/abs/{doc['bibcode']}/abstract" if doc.get("bibcode") else None,
         "abstract": clean_abstract(doc["abstract"]) if doc.get("abstract") else None,
         "bibtex": bibtex.get(doc.get("bibcode")),
+        "data": doc.get("data") or [],
     }
 
 

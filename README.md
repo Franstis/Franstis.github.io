@@ -89,6 +89,19 @@ compiles the PDF behind the "Download the full CV" button.
   Research → Data: entries dated "Code release" go to Codes, the others
   ("Data release") to Data. A paper named as "Surname et al. 2026" in any CV
   entry is linked to it on SciX.
+- New releases are found by every build (`scripts/find_releases.py`): your
+  Zenodo records (searched by ORCID; software becomes a "Code release", a
+  dataset a "Data release") and the CDS catalogues SciX lists for your papers
+  (named after the journal reference, e.g. J/A+A/683/A203). Those that
+  `main.tex` does not mention yet are written to `releases.tex` in the CV
+  repository, which `main.tex` reads at the top of "Research Data & Software"
+  (`\InputIfFileExists{releases.tex}{}{}`), so they appear in the PDF and on the
+  Codes and Data pages. A Zenodo record is linked to a paper when it names the
+  paper's DOI or arXiv ID among its related identifiers. To reword an entry,
+  move it into `main.tex`; to leave one out, put its link in a comment in
+  `main.tex`: either way it leaves `releases.tex` at the next build. Papers'
+  data availability sections are not read: arXiv versions rarely have the
+  final links, and A&A and CDS block automated requests.
 - The CV's publication list is written from SciX: every build replaces
   `publications.tex` in the CV repository (read by `\input{publications}` in
   `main.tex`) and pushes it there when it changes. Get it in Overleaf with
@@ -96,8 +109,8 @@ compiles the PDF behind the "Download the full CV" button.
   list yet go in `publications-extra.tex`, under a `\subsection` named
   Published, Accepted, Submitted or Proceedings; each one is removed from that
   file automatically once SciX lists a paper with the same title.
-- The build reads (and writes `publications.tex` to) the private repository with
-  a token saved as the `CV_TOKEN` secret; it needs **Contents: Read and write**. Without it, the CV and Talks data saved in this repository
+- The build reads (and writes `publications.tex` and `releases.tex` to) the
+  private repository with a token saved as the `CV_TOKEN` secret; it needs **Contents: Read and write**. Without it, the CV and Talks data saved in this repository
   (`_data/cv.json`, `_data/talks.json`) are used, and the download button opens
   the Drive copy set in `_config.yml`.
 

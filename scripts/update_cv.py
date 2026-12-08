@@ -16,6 +16,8 @@ The CV is expected to use the commands defined in main.tex:
   \\talkentry{date}{event (oral|poster|ePoster)}{title}
   \\pubentry{...}{...}{...}   (skipped: the Research page comes from SciX)
   \\pdfonlyentry{date}{text}  (skipped: shown in the PDF only, like \\cventry)
+  \\input{releases} or \\InputIfFileExists{releases.tex}{}{}  (read in place: the
+                              releases find_releases.py adds next to main.tex)
 
 Without the .tex file (for example when the CV repository could not be checked
 out), the existing data files are left untouched.
@@ -304,6 +306,24 @@ def add_releases(cv):
     return cv
 
 
+# Files main.tex reads that hold CV entries (publications.tex is left out: the
+# Research page comes from SciX)
+INPUTS = {"releases"}
+INPUT = re.compile(r"\\(?:input|InputIfFileExists)\{([^}]+)\}(?:\{[^}]*\}\{[^}]*\})?")
+
+
+def with_inputs(path):
+    """main.tex with the files in INPUTS put in place of the commands that read them."""
+    def read(m):
+        name = pathlib.PurePosixPath(m.group(1))
+        name = name.with_suffix(".tex") if name.suffix != ".tex" else name
+        f = path.parent / name
+        if name.stem not in INPUTS:
+            return m.group(0)
+        return f.read_text(encoding="utf-8") if f.exists() else ""
+    return INPUT.sub(read, path.read_text(encoding="utf-8"))
+
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
@@ -312,7 +332,7 @@ def main():
     if not path.exists():
         print(f"{path} not found; keeping the existing CV and talks data.")
         return 0
-    sections, talks = parse(path.read_text(encoding="utf-8"))
+    sections, talks = parse(with_inputs(path))
     if not sections or not talks:
         print("No CV entries or talks found in the .tex file; keeping the existing data.", file=sys.stderr)
         return 1

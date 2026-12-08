@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-08",
   "sections": [
     {
       "title": "Work Experience",
@@ -71,6 +71,10 @@
         {
           "title": null,
           "entries": [
+            {
+              "date": "Code release",
+              "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a>"
+            },
             {
               "date": "Code release",
               "html": "<strong>Neural networks for detection of absorption lines in quasar spectra</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)"
@@ -276,6 +280,10 @@
     }
   ],
   "releases": [
+    {
+      "kind": "code",
+      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a>"
+    },
     {
       "kind": "code",
       "html": "<strong>Neural networks for detection of absorption lines in quasar spectra</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)"

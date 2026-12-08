@@ -27,7 +27,8 @@ jobs:
       - uses: actions/checkout@v4
 
       # The CV repository is private: CV_TOKEN is a token for it with
-      # read and write access to its contents (write: to save publications.tex).
+      # read and write access to its contents (write: to save publications.tex
+      # and releases.tex).
       # Without the token the step fails and the CV and Talks data in this
       # repository are used as they are.
       - name: Get the CV from Overleaf (Franstis/Academic-CV)
@@ -39,10 +40,6 @@ jobs:
           token: ${{ secrets.CV_TOKEN }}
           path: _cv
 
-      - name: Update CV and talks from the LaTeX CV
-        if: steps.cv.outcome == 'success'
-        run: python3 scripts/update_cv.py _cv/main.tex
-
       # Also writes the CV's publication list (_cv/publications.tex)
       - name: Update publication list from SciX
         env:
@@ -53,6 +50,19 @@ jobs:
           else
             python3 scripts/update_publications.py
           fi
+
+      # New codes and data on Zenodo (by ORCID) and CDS catalogues SciX lists for the
+      # papers, when the CV does not mention them yet: written to _cv/releases.tex
+      - name: Find new code and data releases (Zenodo, SciX)
+        if: steps.cv.outcome == 'success'
+        continue-on-error: true
+        run: python3 scripts/find_releases.py _cv/main.tex
+
+      # After the two steps above: the CV links papers to the new list, and its
+      # data and software section includes releases.tex
+      - name: Update CV and talks from the LaTeX CV
+        if: steps.cv.outcome == 'success'
+        run: python3 scripts/update_cv.py _cv/main.tex
 
       # The map on Research → Networks: where the co-authors on those papers are
       - name: Find the co-authors' countries (OpenAlex, Crossref, ROR)
@@ -68,15 +78,16 @@ jobs:
           working_directory: _cv
           root_file: main.tex
 
-      # If the new publication list breaks the CV, show why (as warnings on the
-      # run's summary page) and compile with the list saved in the CV repository
-      - name: Report LaTeX errors and go back to the saved list
+      # If the new publication list or releases break the CV, show why (as warnings
+      # on the run's summary page) and compile with the ones saved in the CV repository
+      - name: Report LaTeX errors and go back to the saved list and releases
         if: steps.pdf.outcome == 'failure'
         working-directory: _cv
         run: |
           grep -A2 '^!' main.log | head -20 | while IFS= read -r line; do echo "::warning title=CV LaTeX error::$line"; done || true
           sudo chown -R "$(id -u)" .
           git checkout -- publications.tex
+          git checkout -- releases.tex 2>/dev/null || rm -f releases.tex
           rm -f main.aux main.fdb_latexmk main.fls main.log main.out main.pdf
 
       - name: Compile the CV PDF with the saved list
@@ -92,21 +103,23 @@ jobs:
         if: steps.pdf.outcome == 'success' || steps.pdf_saved.outcome == 'success'
         run: mkdir -p assets/cv && cp _cv/main.pdf assets/cv/Francesco_Pistis_CV.pdf
 
-      # Saves the new list, and publications-extra.tex without the papers SciX
-      # now lists. Overleaf gets them with Menu → GitHub → Pull GitHub changes
-      - name: Save the publication list in the CV repository
+      # Saves the new list, publications-extra.tex without the papers SciX now
+      # lists, and the new releases. Overleaf gets them with Menu → GitHub → Pull
+      # GitHub changes
+      - name: Save the publication list and releases in the CV repository
         if: steps.pdf.outcome == 'success'
         continue-on-error: true
         working-directory: _cv
         run: |
           git add publications.tex publications-extra.tex
+          if [ -f releases.tex ]; then git add releases.tex; fi
           if git diff --cached --quiet; then
-            echo "The publication list is unchanged"
+            echo "The publication list and releases are unchanged"
             exit 0
           fi
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
-              commit -m "Update publications from SciX"
+              commit -m "Update publications and releases from SciX and Zenodo"
           git push
 
       - uses: actions/configure-pages@v5
