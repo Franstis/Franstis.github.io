@@ -30,6 +30,10 @@ push, the workflow in `.github/workflows/pages.yml` runs
 `scripts/update_publications.py`. The script asks SciX for papers linked to the
 ORCID or by name and sorts them into first-author papers, co-authored papers,
 accepted/submitted preprints and conference proceedings.
+Your astro-ph papers on arXiv that SciX does not list yet (SciX takes a day or
+more to add a new one) are added from arXiv, so a new paper shows up the day
+it appears there; once SciX lists it, it is matched by arXiv ID and title and
+not listed twice.
 
 Above the list, four charts show papers per year (counted from the list),
 citations and reads per year (from the SciX metrics API, for the papers in the

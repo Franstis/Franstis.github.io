@@ -49,6 +49,7 @@ import xml.etree.ElementTree as ET
 # Claiming papers in SciX (scixplorer.org → ORCID) makes the first part complete.
 ADS_QUERY = 'orcid:0000-0003-1189-2617 OR author:"Pistis, F"'
 MY_SURNAME = "Pistis"
+MY_INITIAL = "F"
 
 # Bibcodes to leave out (wrong matches, duplicates you don't want listed).
 EXCLUDE_BIBCODES = set()
@@ -334,6 +335,37 @@ def arxiv_comments(ids):
     return comments
 
 
+def arxiv_missing(docs):
+    """My astro-ph papers on arXiv that SciX does not list yet (it takes a day or
+    more to add a new one), as SciX-like records, so the site and the CV show them
+    straight away. Matched to SciX by arXiv id and by title."""
+    ns = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom"}
+    feed = ET.fromstring(get(ARXIV_URL, {"search_query": f"au:{MY_SURNAME} AND cat:astro-ph*",
+                                         "max_results": 200, "sortBy": "submittedDate"}))
+    known_ids = {i for d in docs for i in [arxiv_id(d)] if i}
+    known_titles = {title_key(d) for d in docs}
+    found = []
+    for item in feed.findall("a:entry", ns):
+        m = re.search(r"abs/(\d{4}\.\d{4,5})", item.findtext("a:id", "", ns))
+        authors = []
+        for a in item.findall("a:author", ns):
+            given, _, surname = a.findtext("a:name", "", ns).strip().rpartition(" ")
+            authors.append(f"{surname}, {given}")
+        mine = any(is_me(a) and a.split(",")[1].strip()[:1].upper() == MY_INITIAL for a in authors)
+        title = re.sub(r"\s+", " ", item.findtext("a:title", "", ns)).strip()
+        doc = {
+            "bibcode": None, "title": [title], "author": authors, "doctype": "eprint",
+            "year": item.findtext("a:published", "", ns)[:4], "identifier": [f"arXiv:{m.group(1)}"] if m else [],
+            "comment": [item.findtext("arxiv:comment", "", ns) or ""], "pub": "arXiv e-prints", "property": [],
+            "abstract": re.sub(r"\s+", " ", item.findtext("a:summary", "", ns)).strip(),
+            "doi": [item.findtext("arxiv:doi", "", ns)] if item.findtext("arxiv:doi", "", ns) else [],
+        }
+        if m and mine and m.group(1) not in known_ids and title_key(doc) not in known_titles:
+            print(f"On arXiv, not yet on SciX: {m.group(1)} {title[:70]}")
+            found.append(doc)
+    return found
+
+
 def letters(text):
     return re.sub(r"[^a-z0-9]", "", re.sub(r"<[^>]+>|\$[^$]*\$", "", text.lower()))
 
@@ -414,7 +446,8 @@ def drop_duplicates(docs):
         keep, *others = sorted(versions, key=rank)
         for other in others:
             print(f"Merging {other.get('bibcode')} into {keep.get('bibcode')}: the same paper")
-            keep.setdefault("also", []).append(other["bibcode"])
+            if other.get("bibcode"):
+                keep.setdefault("also", []).append(other["bibcode"])
             known = set(keep.get("identifier") or [])
             keep["identifier"] = (keep.get("identifier") or []) + [i for i in other.get("identifier") or [] if i not in known]
             dropped.add(id(other))
@@ -694,15 +727,27 @@ TEX_SYMBOLS = {
     "ν": r"$\nu$", "π": r"$\pi$", "ρ": r"$\rho$", "σ": r"$\sigma$", "τ": r"$\tau$",
     "φ": r"$\phi$", "χ": r"$\chi$", "ψ": r"$\psi$", "ω": r"$\omega$", "Λ": r"$\Lambda$",
     "Ω": r"$\Omega$", "Δ": r"$\Delta$", "∼": r"$\sim$", "≃": r"$\simeq$", "≈": r"$\approx$",
-    "≥": r"$\geq$", "≤": r"$\leq$", "×": r"$\times$", "±": r"$\pm$", "−": "-", "⊙": r"$\odot$",
+    "≥": r"$\geq$", "≤": r"$\leq$", "⩾": r"$\geq$", "⩽": r"$\leq$", "×": r"$\times$", "±": r"$\pm$", "−": "-", "⊙": r"$\odot$",
     "∝": r"$\propto$", "→": r"$\rightarrow$", "°": r"$^\circ$", "Å": r"\AA{}", "\u2009": " ",
     "\u00a0": "~", "\u200b": "",
 }
 
 
+def tex_safe(c):
+    """A character pdfLaTeX (utf8, T1) can print: itself up to Latin Extended-A,
+    else its plain letters (ﬁ -> fi, é stays é), else nothing, with a warning."""
+    if ord(c) <= 0x17F or c in TEX_SYMBOLS:
+        return c
+    plain = "".join(x for x in unicodedata.normalize("NFKD", c) if ord(x) <= 0x17F and not unicodedata.combining(x))
+    if not plain:
+        print(f"::warning::The CV leaves out a character LaTeX cannot print: {c} (U+{ord(c):04X} "
+              f"{unicodedata.name(c, '')}); add it to TEX_SYMBOLS in scripts/update_publications.py")
+    return plain
+
+
 def tex_text(text):
     """Text from SciX -> LaTeX: special characters escaped, $...$ math kept."""
-    text = html.unescape(text)
+    text = "".join(tex_safe(c) for c in html.unescape(text))
     # Inside $...$ a symbol needs no extra $ signs
     text = re.sub(r"\$[^$]*\$", lambda m: "".join(
         TEX_SYMBOLS.get(c, c).strip("$") if c in TEX_SYMBOLS else c for c in m.group(0)), text)
@@ -710,10 +755,11 @@ def tex_text(text):
         r"(\$[^$]*\$)|([^$]+)", lambda m: m.group(1) or "".join(TEX_SYMBOLS.get(c, c) for c in m.group(2)), text)
     text = re.sub(r"(?i)<sub>(.*?)</sub>", r"$_{\1}$", text)
     text = re.sub(r"(?i)<sup>(.*?)</sup>", r"$^{\1}$", text)
-    text = re.sub(r"<[^>]+>", "", text)
+    text = re.sub(r"(?i)</?(?:i|b|em|strong|span|a|br|p|sc)\b[^>]*>", "", text)
     parts = re.split(r"(\$[^$]*\$)", text)
     return "".join(p if p.startswith("$") and len(p) > 1
                    else re.sub(r"(?<!\\)([&%#_])", r"\\\1", p).replace("~", "$\\sim$")
+                   .replace("<", "$<$").replace(">", "$>$")
                    for p in parts)
 
 
@@ -831,6 +877,10 @@ def main():
             return 0
         docs = fetch_ads(token)
 
+    try:
+        docs = arxiv_missing(docs) + docs
+    except Exception as err:
+        print(f"arXiv search failed ({err}); only the papers SciX lists are shown.", file=sys.stderr)
     # Before update_preprints, so a preprint whose journal record SciX already has
     # is merged into it instead of being looked up on Crossref
     docs = drop_duplicates(docs)

@@ -98,7 +98,7 @@ def main():
         return
     cv = main_tex.read_text(encoding="utf-8")
     pubs = json.load(open(PUBS_FILE, encoding="utf-8"))
-    if pubs.get("source") != "scix":
+    if pubs.get("source") not in ("ads", "scix"):  # "ads": update_publications.py's label for SciX
         print(f"The paper list does not come from SciX (no token?); {out_file.name} left as it is")
         return
     papers = [p for g in pubs["groups"] for p in g["items"]]
