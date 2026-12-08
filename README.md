@@ -96,16 +96,19 @@ compiles the PDF behind the "Download the full CV" button.
 - New releases are found by every build (`scripts/find_releases.py`): your
   Zenodo records (searched by ORCID; software becomes a "Code release", a
   dataset a "Data release") and the CDS catalogues SciX lists for your papers
-  (named after the journal reference, e.g. J/A+A/683/A203). Those that
+  (named after the journal reference, e.g. J/A+A/683/A203), and the links in
+  each paper's "Data availability" section, read from its arXiv HTML version
+  (papers from about December 2023 on): a GitHub repository there is added to
+  the paper's code entry ("Zenodo, GitHub") or gets an entry of its own, and
+  Zenodo records and CDS catalogues there are added too. Those that
   `main.tex` does not mention yet are written to `releases.tex` in the CV
   repository, which `main.tex` reads at the top of "Research Data & Software"
   (`\InputIfFileExists{releases.tex}{}{}`), so they appear in the PDF and on the
   Codes and Data pages. A Zenodo record is linked to a paper when it names the
   paper's DOI or arXiv ID among its related identifiers. To reword an entry,
   move it into `main.tex`; to leave one out, put its link in a comment in
-  `main.tex`: either way it leaves `releases.tex` at the next build. Papers'
-  data availability sections are not read: arXiv versions rarely have the
-  final links, and A&A and CDS block automated requests.
+  `main.tex`: either way it leaves `releases.tex` at the next build. The
+  journal versions are not read: A&A and CDS block automated requests.
 - The CV's publication list is written from SciX: every build replaces
   `publications.tex` in the CV repository (read by `\input{publications}` in
   `main.tex`) and pushes it there when it changes. Get it in Overleaf with

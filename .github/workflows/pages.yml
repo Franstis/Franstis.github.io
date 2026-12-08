@@ -51,11 +51,15 @@ jobs:
             python3 scripts/update_publications.py
           fi
 
-      # New codes and data on Zenodo (by ORCID) and CDS catalogues SciX lists for the
-      # papers, when the CV does not mention them yet: written to _cv/releases.tex
-      - name: Find new code and data releases (Zenodo, SciX)
+      # New codes and data on Zenodo (by ORCID), CDS catalogues SciX lists for the
+      # papers, and the GitHub, Zenodo and CDS links in the papers' data availability
+      # sections (arXiv HTML), when the CV does not mention them yet: written to
+      # _cv/releases.tex
+      - name: Find new code and data releases (Zenodo, SciX, arXiv)
         if: steps.cv.outcome == 'success'
         continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/find_releases.py _cv/main.tex
 
       # After the two steps above: the CV links papers to the new list, and its
