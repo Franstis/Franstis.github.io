@@ -98,9 +98,9 @@ compiles the PDF behind the "Download the full CV" button.
   dataset a "Data release") and the CDS catalogues SciX lists for your papers
   (named after the journal reference, e.g. J/A+A/683/A203), and the links in
   each paper's "Data availability" section, read from its arXiv HTML version
-  (papers from about December 2023 on): a GitHub repository there is added to
-  the paper's code entry ("Zenodo, GitHub") or gets an entry of its own, and
-  Zenodo records and CDS catalogues there are added too. Those that
+  (papers from about December 2023 on): a GitHub repository there becomes a
+  code entry of its own, named after its GitHub description, and Zenodo
+  records and CDS catalogues there are added too. Those that
   `main.tex` does not mention yet are written to `releases.tex` in the CV
   repository, which `main.tex` reads at the top of "Research Data & Software"
   (`\InputIfFileExists{releases.tex}{}{}`), so they appear in the PDF and on the

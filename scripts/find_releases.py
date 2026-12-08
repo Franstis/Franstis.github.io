@@ -10,10 +10,10 @@ Looks in three places:
           from update_publications.py): a CDS catalogue becomes a "Data
           release", named after the paper's journal reference (J/A+A/683/A203).
   arXiv   the "Data availability" section of each paper's arXiv HTML version
-          (papers from about December 2023 on): a GitHub repository there joins
-          the paper's code entry ("Zenodo, GitHub"), or becomes a code entry of
-          its own; Zenodo records and CDS catalogues there are added as above,
-          even when the Zenodo record does not carry my ORCID.
+          (papers from about December 2023 on): a GitHub repository there
+          becomes a "Code release" of its own, named after its GitHub
+          description; Zenodo records and CDS catalogues there are added as
+          above, even when the Zenodo record does not carry my ORCID.
 
 and writes the ones the CV does not mention yet to releases.tex, next to
 main.tex, as \\cventry lines for its "Research Data & Software" section
@@ -245,15 +245,12 @@ def main():
                 add_zenodo(concept, {"ids": {rid, str(rec["id"])}, "latest": rec}, p)
             elif m := CDS.search(url):
                 add_cds(m.group(1).rstrip("/"), p)
-        # A GitHub repository joins the paper's code entry, or gets one of its own
+        # A GitHub repository is a code of its own (a paper's Zenodo record often
+        # holds something else, such as trained models)
         for repo in github:
-            link = (f"https://github.com/{repo}", "GitHub")
-            code = next((r for r in releases if r["paper"] is p and r["kind"] == "Code release"), None)
-            if code:
-                code["links"].append(link)
-            else:
-                releases.append({"kind": "Code release", "date": str(p.get("year") or ""),
-                                 "title": github_title(repo), "links": [link], "paper": p})
+            releases.append({"kind": "Code release", "date": str(p.get("year") or ""),
+                             "title": github_title(repo), "links": [(f"https://github.com/{repo}", "GitHub")],
+                             "paper": p})
 
     # Codes first, then data, newest first within each
     releases.sort(key=lambda r: r["date"], reverse=True)
