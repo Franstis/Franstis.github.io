@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "sections": [
     {
       "title": "Work Experience",
@@ -73,7 +73,11 @@
           "entries": [
             {
               "date": "Code release",
-              "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a>"
+              "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)"
+            },
+            {
+              "date": "Code release",
+              "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)"
             },
             {
               "date": "Code release",
@@ -162,6 +166,10 @@
             {
               "date": "Referee",
               "html": "<strong>Astronomy &amp; Astrophysics</strong> (A&amp;A)"
+            },
+            {
+              "date": "Referee",
+              "html": "<strong>Publications of the Astronomical Society of Japan</strong> (PASJ)"
             },
             {
               "date": "Prize",
@@ -282,7 +290,11 @@
   "releases": [
     {
       "kind": "code",
-      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a>"
+      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)"
+    },
+    {
+      "kind": "code",
+      "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)"
     },
     {
       "kind": "code",
