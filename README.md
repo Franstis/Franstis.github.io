@@ -155,6 +155,23 @@ does not fail the run: it is listed as a warning on the run's page instead.
 - To refresh the list now, open the **Actions** tab, pick **Build and deploy site**
   and click **Run workflow**.
 
+## Privacy (GDPR)
+
+The site sets no cookies, has no analytics and loads nothing from other servers
+(no web fonts, scripts or embeds). Keep it that way: anything added that loads
+from another server, or tracks visitors, needs a mention in `privacy.html` and
+possibly a consent banner. The only thing stored in the browser is the chosen
+theme (`localStorage`, key `theme`).
+
+`privacy.html` (linked in the footer) is the privacy notice. Update its date at
+the bottom when you change it.
+
+If a co-author asks not to be shown on the Networks page, add them to `HIDDEN`
+in `scripts/hidden_people.py` as `"Surname, I"`. They are left out of the
+co-author map and the author network (including the saved
+`assets/data/scix-author-network.json`) at the next build; the papers' author
+lists stay as published.
+
 ## Publishing
 
 1. Create a public repository named `francescopistis.github.io` on GitHub.

@@ -35,6 +35,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+import hidden_people  # same folder: co-authors left out of the Networks page
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PUBS_FILE = ROOT / "_data" / "publications.json"
 WORLD_FILE = ROOT / "_data" / "world.json"
@@ -174,6 +176,8 @@ def main():
     for work, (date, authors) in authors_of.items():
         for key, name, countries in authors:
             if key == MY_ORCID or (not ORCID.fullmatch(key) and key.endswith(" " + MY_SURNAME)):
+                continue
+            if hidden_people.is_hidden(name):
                 continue
             if len(name) > len(people.get(key, "")):
                 people[key] = name

@@ -23,6 +23,8 @@ import math
 import pathlib
 import sys
 
+import hidden_people  # same folder: co-authors left out of the Networks page
+
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -217,6 +219,8 @@ def build(author_raw=None, paper_raw=None):
     for kind, make, given in (("author", author_network, author_raw), ("paper", paper_network, paper_raw)):
         path = RAW_DIR / f"scix-{kind}-network.json"
         raw = given if given is not None else (json.loads(path.read_text()) if path.exists() else None)
+        if kind == "author" and raw:
+            raw = hidden_people.drop_from_author_network(raw)
         try:
             out[kind] = make(raw) if raw else None
         except (KeyError, TypeError, ValueError) as err:

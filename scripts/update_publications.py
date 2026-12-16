@@ -43,6 +43,8 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+import hidden_people  # same folder: co-authors left out of the Networks page
+
 # --- Settings ---------------------------------------------------------------
 
 # Papers linked to the ORCID, plus papers that list the author by name.
@@ -307,6 +309,8 @@ def fetch_networks(token, bibcodes):
     for kind in ("author", "paper"):
         try:
             data = post_ads(VIS_URL.format(kind), token, {"bibcodes": bibcodes})
+            if kind == "author":
+                data = hidden_people.drop_from_author_network(data)
         except Exception as err:
             print(f"::warning::SciX {kind} network failed ({err!r}); keeping the saved one.")
             continue
