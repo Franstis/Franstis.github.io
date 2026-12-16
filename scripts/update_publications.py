@@ -125,6 +125,25 @@ GROUPS = [
 ]
 
 
+def retried(request, tries=4, wait=30):
+    """JSON from a SciX request, trying again after a pause when SciX is briefly
+    unavailable (server errors, rate limits, timeouts)"""
+    for attempt in range(1, tries + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=60) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError as err:
+            if err.code < 500 and err.code != 429 or attempt == tries:
+                raise
+            reason = f"HTTP {err.code}"
+        except (urllib.error.URLError, TimeoutError) as err:
+            if attempt == tries:
+                raise
+            reason = str(err)
+        print(f"SciX request failed ({reason}); trying again in {wait * attempt} s.", file=sys.stderr)
+        time.sleep(wait * attempt)
+
+
 def fetch_ads(token):
     docs, start = [], 0
     while True:
@@ -134,8 +153,7 @@ def fetch_ads(token):
         })
         req = urllib.request.Request(f"{ADS_URL}?{params}",
                                      headers={"Authorization": f"Bearer {token}"})
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            body = json.load(resp)["response"]
+        body = retried(req)["response"]
         docs += body["docs"]
         start += len(body["docs"])
         if not body["docs"] or start >= body["numFound"]:
@@ -145,8 +163,7 @@ def fetch_ads(token):
 def post_ads(url, token, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={
         "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        return json.load(resp)
+    return retried(req)
 
 
 # Citation types as SciX splits them (citing paper -> cited paper), in the
@@ -930,4 +947,10 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as err:
+        # Shown on the run's page, so the reason is visible without opening the log
+        detail = f"HTTP {err.code} from {err.url}" if isinstance(err, urllib.error.HTTPError) else repr(err)
+        print(f"::error title=Publication list not updated::{detail}")
+        raise
