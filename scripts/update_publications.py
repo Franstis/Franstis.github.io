@@ -54,6 +54,13 @@ MY_INITIAL = "F"
 # Bibcodes to leave out (wrong matches, duplicates you don't want listed).
 EXCLUDE_BIBCODES = set()
 
+# Status of preprints whose arXiv comment is out of date, by arXiv id
+# ("Accepted" or "Submitted"). Once Crossref has the journal version, the paper
+# moves to the published papers by itself and its line here can go.
+STATUS = {
+    "2609.10319": "Accepted",  # Lisiecki et al., Little Red Dots in VIPERS (A&A)
+}
+
 # Include conference abstracts (e.g. EAS meeting abstracts) under proceedings.
 INCLUDE_ABSTRACTS = False
 
@@ -521,6 +528,8 @@ def arxiv_id(doc):
 
 
 def status(doc):
+    if arxiv_id(doc) in STATUS:
+        return STATUS[arxiv_id(doc)]
     comment = " ".join(doc.get("comment") or []).lower()
     if "accepted" in comment or "in press" in comment:
         return "Accepted"
