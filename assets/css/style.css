@@ -9,10 +9,11 @@
   /* Warm second colour, taken from the planet in the banner */
   --accent-2: #b8396a;
   /* Chart series, in stacking order (bottom first), shared by both charts */
-  --series-1: #1d5bc4;
-  --series-2: #c56a12;
-  --series-3: #1d7a6f;
-  --series-4: #c2417a;
+  --series-1: #2563c9;
+  --series-2: #e8702a;
+  --series-3: #0fa58a;
+  --series-4: #c08a00;
+  --series-5: #d94f8c;
   --shadow: 0 1px 2px rgba(20, 28, 45, 0.06), 0 8px 24px rgba(20, 28, 45, 0.08);
   /* The banner is always dark: it sits on the photo in both themes */
   --banner-bg: #0b1024;
@@ -24,37 +25,39 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0a0f1e;
-    --surface: #111a2e;
-    --text: #e6ebf5;
-    --muted: #9aa6bf;
-    --border: #24304a;
-    --accent: #7fb0ff;
-    --accent-soft: #16233f;
+    --bg: #0a0e1b;
+    --surface: #182239;
+    --text: #e8ecf4;
+    --muted: #a3aec4;
+    --border: #2f3b59;
+    --accent: #86b6ff;
+    --accent-soft: #1b2848;
     --accent-2: #f08cb0;
-    --series-1: #7fb0ff;
-    --series-2: #f0a35e;
-    --series-3: #3fb5a2;
-    --series-4: #f08cb0;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+    --series-1: #5b98f5;
+    --series-2: #e2793a;
+    --series-3: #1fb193;
+    --series-4: #c8901f;
+    --series-5: #e5679b;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0a0f1e;
-  --surface: #111a2e;
-  --text: #e6ebf5;
-  --muted: #9aa6bf;
-  --border: #24304a;
-  --accent: #7fb0ff;
-  --accent-soft: #16233f;
+  --bg: #0a0e1b;
+  --surface: #182239;
+  --text: #e8ecf4;
+  --muted: #a3aec4;
+  --border: #2f3b59;
+  --accent: #86b6ff;
+  --accent-soft: #1b2848;
   --accent-2: #f08cb0;
-  --series-1: #7fb0ff;
-  --series-2: #f0a35e;
-  --series-3: #3fb5a2;
-  --series-4: #f08cb0;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
+  --series-1: #5b98f5;
+  --series-2: #e2793a;
+  --series-3: #1fb193;
+  --series-4: #c8901f;
+  --series-5: #e5679b;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
 
@@ -641,23 +644,24 @@ li { margin: 0.35em 0; }
 .net-2 { --net: var(--series-2); }
 .net-3 { --net: var(--series-3); }
 .net-4 { --net: var(--series-4); }
-.net-5 { --net: var(--accent-2); }
+.net-5 { --net: var(--series-5); }
 .net-6 { --net: var(--muted); }
 .key.net-1, .key.net-2, .key.net-3, .key.net-4, .key.net-5, .key.net-6 { background: var(--net); }
 .key-net-1 { background: var(--series-1); } .key-net-2 { background: var(--series-2); }
 .key-net-3 { background: var(--series-3); } .key-net-4 { background: var(--series-4); }
-.key-net-5 { background: var(--accent-2); } .key-net-6 { background: var(--muted); }
+.key-net-5 { background: var(--series-5); } .key-net-6 { background: var(--muted); }
 .dot-net-1 { background: var(--series-1); }
 .dot-net-2 { background: var(--series-2); }
 .dot-net-3 { background: var(--series-3); }
 .dot-net-4 { background: var(--series-4); }
-.dot-net-5 { background: var(--accent-2); }
+.dot-net-5 { background: var(--series-5); }
 .dot-net-6 { background: var(--muted); }
 .line-net-1 { stroke: var(--series-1); } .line-net-2 { stroke: var(--series-2); } .line-net-3 { stroke: var(--series-3); }
-.line-net-4 { stroke: var(--series-4); } .line-net-5 { stroke: var(--accent-2); } .line-net-6 { stroke: var(--muted); }
-.net-group, .net-item { fill: var(--net); stroke: var(--surface); stroke-width: 1; transition: opacity 0.15s; }
-.net-item { fill-opacity: 0.72; outline: none; }
-.net-item:hover, .net-item:focus-visible { fill-opacity: 1; }
+.line-net-4 { stroke: var(--series-4); } .line-net-5 { stroke: var(--series-5); } .line-net-6 { stroke: var(--muted); }
+.net-group, .net-item { fill: var(--net); stroke: var(--surface); stroke-width: 1.5; transition: opacity 0.15s; }
+/* Outer ring: a lighter solid tint of the group colour in both themes */
+.net-item { fill: color-mix(in oklab, var(--net) 78%, #ffffff); outline: none; }
+.net-item:hover, .net-item:focus-visible { fill: var(--net); stroke: var(--text); }
 .net-centre { fill: var(--surface); }
 .net-me { font-size: 15px; fill: var(--text); transition: opacity 0.15s; }
 svg.show-links .net-me { opacity: 0.35; }
