@@ -73,11 +73,7 @@
           "entries": [
             {
               "date": "Code release",
-              "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)"
-            },
-            {
-              "date": "Code release",
-              "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)"
+              "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub (classifier)</a>, <a href=\"https://zenodo.org/records/24500565\">Zenodo (fine-tuned continuum model)</a> (linked to Pistis et al. 2026)"
             },
             {
               "date": "Code release",
@@ -286,27 +282,16 @@
   "releases": [
     {
       "kind": "code",
-      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)",
-      "title": "PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra",
-      "links": [
-        {
-          "url": "https://zenodo.org/records/24500565",
-          "label": "Zenodo"
-        }
-      ],
-      "paper": {
-        "label": "Pistis et al. 2026",
-        "url": null
-      }
-    },
-    {
-      "kind": "code",
-      "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)",
+      "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub (classifier)</a>, <a href=\"https://zenodo.org/records/24500565\">Zenodo (fine-tuned continuum model)</a> (linked to Pistis et al. 2026)",
       "title": "PILOT (Physically-Informed Line identificatiOn Tool)",
       "links": [
         {
           "url": "https://github.com/Franstis/PILOT",
-          "label": "GitHub"
+          "label": "GitHub (classifier)"
+        },
+        {
+          "url": "https://zenodo.org/records/24500565",
+          "label": "Zenodo (fine-tuned continuum model)"
         }
       ],
       "paper": {
