@@ -32,9 +32,9 @@ body_class: talks
 <ol class="timeline">
     {% assign last_year = year %}
   {% endif %}
-  <li class="timeline-item" data-filter-item data-group="{{ kind }}">
+  <li class="timeline-item kind-{{ kind }}" data-filter-item data-group="{{ kind }}">
     <span class="timeline-date">{{ t.date }}</span>
-    <p class="timeline-event">{{ t.event | escape }} <span class="tag{% if kind == 'poster' %} tag-poster{% endif %}">{{ t.type }}</span></p>
+    <p class="timeline-event">{{ t.event | escape }} <span class="kind-tag">{{ t.type }}</span></p>
     <p class="timeline-title">{{ t.title | escape }}</p>
   </li>
   {% if forloop.last %}</ol></section>{% endif %}

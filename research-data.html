@@ -10,7 +10,4 @@ body_class: research
 <!-- From the CV's "Research Data & Software" section (scripts/update_cv.py) -->
 {% assign releases = site.data.cv.releases | where: "kind", "data" %}
 <p class="lead">Catalogues released with my papers.</p>
-{% if releases.size > 0 %}<ul class="releases">
-  {% for r in releases %}<li>{{ r.html }}</li>
-  {% endfor %}
-</ul>{% else %}<p>None yet.</p>{% endif %}
+{% if releases.size > 0 %}{% include releases.html releases=releases kind="data" %}{% else %}<p>None yet.</p>{% endif %}

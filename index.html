@@ -65,9 +65,12 @@ di Milano-Bicocca.</p>
 <h2>Latest papers</h2>
 <ol class="latest-list">
   {% for p in site.data.publications.latest %}
-  <li>
+  {% assign kind = "" %}{% for g in site.data.publications.groups %}{% for q in g.items %}{% if q.title == p.title %}{% assign kind = g.key %}{% endif %}{% endfor %}{% endfor %}
+  {% case kind %}{% when "first_author" %}{% assign kind_label = "First author" %}{% when "coauthor" %}{% assign kind_label = "Co-author" %}{% when "preprints" %}{% assign kind_label = p.status %}{% when "proceedings" %}{% assign kind_label = "Proceedings" %}{% else %}{% assign kind_label = "" %}{% endcase %}
+  <li class="kind-{{ kind }}">
     <a href="{% if p.ads %}{{ p.ads }}{% elsif p.doi %}https://doi.org/{{ p.doi }}{% else %}https://arxiv.org/abs/{{ p.arxiv }}{% endif %}">{{ p.title }}</a>
-    <span class="latest-meta">{% for a in p.authors limit: 3 %}{{ a.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if p.authors.size > 3 or p.et_al %} et al.{% endif %} · {% if p.venue != "" %}{{ p.venue }}{% else %}arXiv{% endif %} {{ p.year }}{% if p.status != "" %} <span class="tag">{{ p.status }}</span>{% endif %}</span>
+    <span class="latest-meta">{% for a in p.authors limit: 3 %}{{ a.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if p.authors.size > 3 or p.et_al %} et al.{% endif %} · {% if p.venue != "" %}{{ p.venue }}{% else %}arXiv{% endif %} {{ p.year }}</span>
+    {% if kind_label != "" %}<span class="latest-kind"><span class="kind-tag">{{ kind_label }}</span></span>{% endif %}
   </li>
   {% endfor %}
 </ol>

@@ -502,10 +502,11 @@ li { margin: 0.35em 0; }
 .latest-list li::before {
   counter-increment: latest;
   content: counter(latest, decimal-leading-zero);
-  grid-row: span 2;
-  color: var(--muted);
+  grid-row: span 3;
+  color: var(--kind, var(--muted));
   font: 600 1.1rem/1.5 var(--serif);
 }
+.latest-kind { margin-top: 4px; }
 .latest-list a { font-weight: 600; text-decoration: none; color: var(--text); }
 .latest-list a:hover { color: var(--accent); text-decoration: underline; }
 .latest-meta { color: var(--muted); font-size: 0.9rem; }
@@ -786,6 +787,39 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
 .kind-coauthor { --kind: var(--series-3); }
 .kind-preprints { --kind: var(--series-5); }
 .kind-proceedings { --kind: var(--series-2); }
+.kind-code { --kind: var(--series-1); }
+.kind-data { --kind: var(--series-3); }
+.kind-oral { --kind: var(--accent); }
+.kind-poster { --kind: var(--accent-2); }
+/* A subtle highlight under the paper being pointed at; the shadow widens it
+   without moving the text */
+.pub-item { border-radius: 8px; transition: background-color 0.2s, box-shadow 0.2s; }
+.pub-item:hover { background: var(--surface); box-shadow: 0 0 0 10px var(--surface); }
+/* Codes and Data: one entry per release, like the papers */
+.release-list { margin: 0; padding: 0; list-style: none; }
+.release-item {
+  position: relative;
+  margin: 0 0 12px;
+  padding: 14px 16px 10px 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.release-item::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 14px;
+  bottom: 14px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--kind);
+}
+.release-item:hover { border-color: color-mix(in srgb, var(--kind) 55%, var(--border)); box-shadow: var(--shadow); }
+.release-item > span { display: block; }
+.release-title { font-weight: 600; }
+.release-item > .pub-links { margin-top: 8px; }
 /* .timeline-item too, to win over the Talks dot rule further down */
 .timeline-item.pub-item::before { background: var(--kind); box-shadow: 0 0 0 1px var(--kind); }
 .pub-item > span { display: block; }
@@ -816,7 +850,6 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
   background: var(--kind);
 }
 .chip[aria-pressed="true"] .kind-dot { box-shadow: 0 0 0 1.5px var(--bg); }
-.timeline-year .count { font-size: 0.9rem; }
 /* Two rows under each paper: its links (DOI, SciX, arXiv), then Cite, BibTeX
    and Abstract. The abstract is the last item and inline, so its button sits
    on the same row and the text opens on its own row below. */
@@ -954,7 +987,9 @@ thead { display: none; }
   padding-top: 20px;
   padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
 }
-.footer-links { display: flex; gap: 16px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+/* Room for the back-to-top button, which stays in the corner over the footer */
+.site-footer .wrap { padding-right: 76px; }
 .site-footer a { color: var(--muted); }
 .site-footer a:hover { color: var(--accent); }
 

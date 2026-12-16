@@ -8,6 +8,8 @@ Reads main.tex and writes:
 and, in cv.json, "releases": the entries of the data and software section
 ("Research Data & Software"), each marked "code" or "data" by its date column
 ("Code release", "Data release"), for the Research → Codes and Data pages.
+Each release also gets its title, links and linked paper as separate fields,
+for the release entries on those pages (_includes/releases.html).
 A paper named in the text as "Surname et al. 2026" is linked to it on SciX,
 when _data/publications.json has it.
 
@@ -301,9 +303,29 @@ def add_releases(cv):
             for e in g["entries"]:
                 e["html"] = link_papers(e["html"], papers)
     section = next((s for s in cv["sections"] if not s["link"] and RELEASES.search(s["title"])), None)
-    cv["releases"] = [{"kind": "code" if CODE.search(e["date"]) else "data", "html": e["html"]}
+    cv["releases"] = [dict(kind="code" if CODE.search(e["date"]) else "data", html=e["html"], **release_parts(e["html"]))
                       for g in (section["groups"] if section else []) for e in g["entries"]]
     return cv
+
+
+A_TAG = re.compile(r'<a href="([^"]*)">(.*?)</a>', re.S)
+
+
+def release_parts(text):
+    """The title, links and linked paper of a release entry, for the Codes and
+    Data pages ("<strong>Title</strong> – <a>Zenodo</a>, <a>GitHub</a> (linked to Paper)")."""
+    m = re.match(r"\s*<strong>(.*?)</strong>\s*(?:[–—-]\s*)?(.*)$", text, re.S)
+    if not m:
+        return {}
+    rest, paper = m.group(2), None
+    linked = re.search(r"\(linked to (.*?)\)\s*$", rest, re.S)
+    if linked:
+        rest = rest[:linked.start()]
+        a = A_TAG.search(linked.group(1))
+        label = re.sub(r"<[^>]+>", "", linked.group(1)).strip()
+        paper = {"label": label, "url": html.unescape(a.group(1)) if a else None}
+    links = [{"url": html.unescape(u), "label": re.sub(r"<[^>]+>", "", l).strip()} for u, l in A_TAG.findall(rest)]
+    return {"title": m.group(1).strip(), "links": links, "paper": paper}
 
 
 # Files main.tex reads that hold CV entries (publications.tex is left out: the

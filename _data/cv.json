@@ -165,11 +165,7 @@
             },
             {
               "date": "Referee",
-              "html": "<strong>Astronomy &amp; Astrophysics</strong> (A&amp;A)"
-            },
-            {
-              "date": "Referee",
-              "html": "<strong>Publications of the Astronomical Society of Japan</strong> (PASJ)"
+              "html": "<strong>Astronomy &amp; Astrophysics</strong> (A&amp;A)<br><strong>Publications of the Astronomical Society of Japan</strong> (PASJ)"
             },
             {
               "date": "Prize",
@@ -290,27 +286,90 @@
   "releases": [
     {
       "kind": "code",
-      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)"
+      "html": "<strong>PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra</strong> – <a href=\"https://zenodo.org/records/24500565\">Zenodo</a> (linked to Pistis et al. 2026)",
+      "title": "PILOT: fine-tuned quasar continuum autoencoder for DESI DR1 spectra",
+      "links": [
+        {
+          "url": "https://zenodo.org/records/24500565",
+          "label": "Zenodo"
+        }
+      ],
+      "paper": {
+        "label": "Pistis et al. 2026",
+        "url": null
+      }
     },
     {
       "kind": "code",
-      "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)"
+      "html": "<strong>PILOT (Physically-Informed Line identificatiOn Tool)</strong> – <a href=\"https://github.com/Franstis/PILOT\">GitHub</a> (linked to Pistis et al. 2026)",
+      "title": "PILOT (Physically-Informed Line identificatiOn Tool)",
+      "links": [
+        {
+          "url": "https://github.com/Franstis/PILOT",
+          "label": "GitHub"
+        }
+      ],
+      "paper": {
+        "label": "Pistis et al. 2026",
+        "url": null
+      }
     },
     {
       "kind": "code",
-      "html": "<strong>Neural networks for detection of absorption lines in quasar spectra</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)"
+      "html": "<strong>Neural networks for detection of absorption lines in quasar spectra</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)",
+      "title": "Neural networks for detection of absorption lines in quasar spectra",
+      "links": [
+        {
+          "url": "https://zenodo.org/records/22711575",
+          "label": "Zenodo"
+        }
+      ],
+      "paper": {
+        "label": "Mangola et al. 2026",
+        "url": "https://scixplorer.org/abs/arXiv:2609.28072/abstract"
+      }
     },
     {
       "kind": "code",
-      "html": "<strong>Neural networks for quasar continuum fitting (different wavelength range from previous version)</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)"
+      "html": "<strong>Neural networks for quasar continuum fitting (different wavelength range from previous version)</strong> – <a href=\"https://zenodo.org/records/22711575\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2609.28072/abstract\">Mangola et al. 2026</a>)",
+      "title": "Neural networks for quasar continuum fitting (different wavelength range from previous version)",
+      "links": [
+        {
+          "url": "https://zenodo.org/records/22711575",
+          "label": "Zenodo"
+        }
+      ],
+      "paper": {
+        "label": "Mangola et al. 2026",
+        "url": "https://scixplorer.org/abs/arXiv:2609.28072/abstract"
+      }
     },
     {
       "kind": "code",
-      "html": "<strong>Neural networks for quasar continuum fitting</strong> – <a href=\"https://zenodo.org/records/15011824\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2505.10976/abstract\">Pistis et al. 2025</a>)"
+      "html": "<strong>Neural networks for quasar continuum fitting</strong> – <a href=\"https://zenodo.org/records/15011824\">Zenodo</a> (linked to <a href=\"https://scixplorer.org/abs/arXiv:2505.10976/abstract\">Pistis et al. 2025</a>)",
+      "title": "Neural networks for quasar continuum fitting",
+      "links": [
+        {
+          "url": "https://zenodo.org/records/15011824",
+          "label": "Zenodo"
+        }
+      ],
+      "paper": {
+        "label": "Pistis et al. 2025",
+        "url": "https://scixplorer.org/abs/arXiv:2505.10976/abstract"
+      }
     },
     {
       "kind": "data",
-      "html": "<strong>Spectroscopic catalog</strong> (VIPERS, emission lines) – <a href=\"https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A203\">CDS: J/A+A/683/A203</a>"
+      "html": "<strong>Spectroscopic catalog</strong> (VIPERS, emission lines) – <a href=\"https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A203\">CDS: J/A+A/683/A203</a>",
+      "title": "Spectroscopic catalog",
+      "links": [
+        {
+          "url": "https://cdsarc.cds.unistra.fr/viz-bin/cat/J/A+A/683/A203",
+          "label": "CDS: J/A+A/683/A203"
+        }
+      ],
+      "paper": null
     }
   ]
 }
