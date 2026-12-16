@@ -1,5 +1,11 @@
 [
   {
+    "date": "12/2026",
+    "type": "Oral",
+    "event": "WST UK Community Workshop, Institute of Astronomy, Cambridge",
+    "title": "The AI Spectroscopist: Turning WST-Scale Spectra into Galaxy, AGN, and IGM Physics"
+  },
+  {
     "date": "09/2026",
     "type": "Oral",
     "event": "3rd Int. Workshop on ML & Quantum Computing Applications in Medicine and Physics",
