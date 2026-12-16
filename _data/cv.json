@@ -58,6 +58,30 @@
       ]
     },
     {
+      "title": "Grants, Funding & Awards",
+      "id": "grants-funding-awards",
+      "link": null,
+      "groups": [
+        {
+          "title": null,
+          "entries": [
+            {
+              "date": "03/2024 – 02/2026",
+              "html": "<strong>Nuovi metodi di analisi di dati spettroscopici con applicazioni a quasars ad alto redshift</strong><br>NextGenerationEU – PRIN 2022 PNRR, CUP H53D23011030001 – PI: Prof. M. Fumagalli <span class=\"tag\">CO-I</span>"
+            },
+            {
+              "date": "12/2019 – 12/2023",
+              "html": "<strong>VIPERS and Beyond: evolution of galaxies inside the large-scale structure through cosmic ages</strong><br>HARMONIA – National Science Center Poland, no. 2018/30/M/ST9/00757 – PI: Prof. A. Pollo <span class=\"tag\">CO-I</span>"
+            },
+            {
+              "date": "Prize",
+              "html": "<strong>STER Internationalization of Doctoral Schools</strong> (07/2022 – 09/2023)<br><span class=\"muted\">Narodowej Agencji Wymiany Akademickiej (NAWA), Poland</span>"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "Publications",
       "id": "publications",
       "link": "/research/",
@@ -96,24 +120,10 @@
       ]
     },
     {
-      "title": "Grants & Funding",
-      "id": "grants-funding",
-      "link": null,
-      "groups": [
-        {
-          "title": null,
-          "entries": [
-            {
-              "date": "03/2024 – 02/2026",
-              "html": "<strong>Nuovi metodi di analisi di dati spettroscopici con applicazioni a quasars ad alto redshift</strong><br>NextGenerationEU – PRIN 2022 PNRR, CUP H53D23011030001 – PI: Prof. M. Fumagalli <span class=\"tag\">CO-I</span>"
-            },
-            {
-              "date": "12/2019 – 12/2023",
-              "html": "<strong>VIPERS and Beyond: evolution of galaxies inside the large-scale structure through cosmic ages</strong><br>HARMONIA – National Science Center Poland, no. 2018/30/M/ST9/00757 – PI: Prof. A. Pollo <span class=\"tag\">CO-I</span>"
-            }
-          ]
-        }
-      ]
+      "title": "Selected Talks & Conferences",
+      "id": "selected-talks-conferences",
+      "link": "/talks/",
+      "groups": []
     },
     {
       "title": "Survey Collaborations",
@@ -148,6 +158,35 @@
       ]
     },
     {
+      "title": "Teaching & Supervision",
+      "id": "teaching-supervision",
+      "link": null,
+      "groups": [
+        {
+          "title": "Teaching",
+          "entries": [
+            {
+              "date": "2018 – 2019",
+              "html": "<strong>Teaching Assistant</strong> – General Physics (Mechanics, Thermodynamics, Electromagnetism, Optics)<br>Bachelor&#x27;s Degrees in Physics, Biology, and Computer Science<br><span class=\"muted\">Università degli Studi di Cagliari, Italy</span>"
+            }
+          ]
+        },
+        {
+          "title": "Thesis Supervision",
+          "entries": [
+            {
+              "date": "2025/26",
+              "html": "<strong>Leonardo Colombo</strong> (Bachelor) – Università degli Studi di Milano-Bicocca<br><span class=\"muted\">Co-Supervisor (Supervisor: Dr. Michele Fumagalli)</span>"
+            },
+            {
+              "date": "2025/26",
+              "html": "<strong>Shayan Golchinsamadi</strong> (Master) – Università degli Studi di Milano-Bicocca<br><span class=\"muted\">Co-Supervisor (Supervisor: Dr. Matteo Fossati)</span>"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "title": "Scientific Service",
       "id": "scientific-service",
       "link": null,
@@ -162,10 +201,6 @@
             {
               "date": "Referee",
               "html": "<strong>Astronomy &amp; Astrophysics</strong> (A&amp;A)<br><strong>Publications of the Astronomical Society of Japan</strong> (PASJ)"
-            },
-            {
-              "date": "Prize",
-              "html": "<strong>STER Internationalization of Doctoral Schools</strong> (07/2022 – 09/2023)<br><span class=\"muted\">Narodowej Agencji Wymiany Akademickiej (NAWA), Poland</span>"
             }
           ]
         }
@@ -186,12 +221,6 @@
           ]
         }
       ]
-    },
-    {
-      "title": "Selected Talks & Conferences",
-      "id": "selected-talks-conferences",
-      "link": "/talks/",
-      "groups": []
     },
     {
       "title": "Schools & Workshops",
@@ -216,35 +245,6 @@
             {
               "date": "06/2021",
               "html": "<strong>Summer School in Statistics for Astronomers</strong><br><span class=\"muted\">Center for Astrostatistics, Pennsylvania State University</span>"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "title": "Teaching & Supervision",
-      "id": "teaching-supervision",
-      "link": null,
-      "groups": [
-        {
-          "title": "Teaching",
-          "entries": [
-            {
-              "date": "2018 – 2019",
-              "html": "<strong>Teaching Assistant</strong> – General Physics (Mechanics, Thermodynamics, Electromagnetism, Optics)<br>Bachelor&#x27;s Degrees in Physics, Biology, and Computer Science<br><span class=\"muted\">Università degli Studi di Cagliari, Italy</span>"
-            }
-          ]
-        },
-        {
-          "title": "Thesis Supervision",
-          "entries": [
-            {
-              "date": "2025/26",
-              "html": "<strong>Leonardo Colombo</strong> (Bachelor) – Università degli Studi di Milano-Bicocca<br><span class=\"muted\">Co-Supervisor (Supervisor: Dr. Michele Fumagalli)</span>"
-            },
-            {
-              "date": "2025/26",
-              "html": "<strong>Shayan Golchinsamadi</strong> (Master) – Università degli Studi di Milano-Bicocca<br><span class=\"muted\">Co-Supervisor (Supervisor: Dr. Matteo Fossati)</span>"
             }
           ]
         }
