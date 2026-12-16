@@ -51,9 +51,9 @@ then co-authored, accepted and submitted, and proceedings{% endcomment %}
 {% for g in pubs.groups %}{% assign all_pubs = all_pubs | concat: g.items %}{% endfor %}
 {% assign years = all_pubs | map: "year" | uniq | sort | reverse %}
 <div id="pubs">
-{% for y in years %}{% assign in_year = all_pubs | where: "year", y %}
+{% for y in years %}
 <section data-filter-section>
-<h2 class="timeline-year">{{ y }} <span class="count">{{ in_year.size }}</span></h2>
+<h2 class="timeline-year">{{ y }}</h2>
 <ol class="timeline pub-timeline">
   {% for group in pubs.groups %}{% for p in group.items %}{% if p.year == y %}
   {% case group.key %}{% when "first_author" %}{% assign kind_label = "First author" %}{% when "coauthor" %}{% assign kind_label = "Co-author" %}{% when "preprints" %}{% if p.status != "" %}{% assign kind_label = p.status %}{% else %}{% assign kind_label = "Preprint" %}{% endif %}{% when "proceedings" %}{% assign kind_label = "Proceedings" %}{% else %}{% assign kind_label = group.title %}{% endcase %}
