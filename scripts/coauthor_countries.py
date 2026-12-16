@@ -44,6 +44,11 @@ OUT_FILE = ROOT / "_data" / "coauthor_countries.json"
 
 MY_ORCID = "0000-0003-1189-2617"
 MY_SURNAME = "pistis"
+# Co-authors shown with another name than the one OpenAlex or Crossref gives
+# (full name as they give it -> name shown on the map)
+SHOWN_AS = {
+    "Junais Madathodika": "Junais",  # goes by his given name only
+}
 WORKS_URL = "https://api.openalex.org/works"
 COUNTRY_URL = "https://api.openalex.org/countries/{}"
 CROSSREF_URL = "https://api.crossref.org/works/{}"
@@ -209,7 +214,7 @@ def main():
         countries.append({
             "id": cc, "name": names[cc], "coauthors": n, "papers": len(c["papers"]),
             "shade": sum(n >= s for s in SHADES),
-            "names": sorted({people[k] for k in c["people"]}, key=lambda s: plain(s.split()[-1])),
+            "names": sorted({SHOWN_AS.get(people[k], people[k]) for k in c["people"]}, key=lambda s: plain(s.split()[-1])),
         })
     countries.sort(key=lambda c: (-c["coauthors"], c["name"]))
 
