@@ -36,8 +36,8 @@ body_class: research
   </label>
   <div class="chips" role="group" aria-label="Show">
     <button type="button" class="chip" data-filter="all" aria-pressed="true">All<span>{{ total }}</span></button>
-    {% for g in pubs.groups %}{% if g.items.size > 0 %}{% case g.key %}{% when "first_author" %}{% assign label = "First author" %}{% when "coauthor" %}{% assign label = "Co-author" %}{% when "preprints" %}{% assign label = "Preprints" %}{% when "proceedings" %}{% assign label = "Proceedings" %}{% else %}{% assign label = g.title %}{% endcase %}
-    <button type="button" class="chip" data-filter="{{ g.key }}" aria-pressed="false">{{ label }}<span>{{ g.items.size }}</span></button>{% endif %}{% endfor %}
+    {% for g in pubs.groups %}{% if g.items.size > 0 %}{% case g.key %}{% when "first_author" %}{% assign label = "First author" %}{% when "coauthor" %}{% assign label = "Co-author" %}{% when "preprints" %}{% assign label = "Accepted / submitted" %}{% when "proceedings" %}{% assign label = "Proceedings" %}{% else %}{% assign label = g.title %}{% endcase %}
+    <button type="button" class="chip kind-{{ g.key }}" data-filter="{{ g.key }}" aria-pressed="false"><i class="kind-dot" aria-hidden="true"></i>{{ label }}<span>{{ g.items.size }}</span></button>{% endif %}{% endfor %}
   </div>
   <p class="filter-count" data-filter-count aria-live="polite"></p>
 </div>
@@ -45,18 +45,22 @@ body_class: research
 {% capture doi_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>{% endcapture %}
 {% capture scix_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 14 14-8 2.5 4.5-14 8z"/><path d="m11 15.5-3 6.5M11 15.5l3 6.5"/></svg>{% endcapture %}
 {% capture arxiv_icon %}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>{% endcapture %}
+{% comment %}All papers in one timeline, newest year first; within a year, first-author papers,
+then co-authored, accepted and submitted, and proceedings{% endcomment %}
+{% assign all_pubs = "" | split: "" %}
+{% for g in pubs.groups %}{% assign all_pubs = all_pubs | concat: g.items %}{% endfor %}
+{% assign years = all_pubs | map: "year" | uniq | sort | reverse %}
 <div id="pubs">
-{% for group in pubs.groups %}{% if group.items.size > 0 %}
+{% for y in years %}{% assign in_year = all_pubs | where: "year", y %}
 <section data-filter-section>
-<h2>{{ group.title }} <span class="count">{{ group.items.size }}</span></h2>
-<ol class="pub-list">
-  {% for p in group.items %}
-  <li data-filter-item data-group="{{ group.key }}" data-year="{{ p.year }}"{% if p.arxiv %} data-arxiv="{{ p.arxiv }}"{% endif %}>
-    <div class="pub-side"><span class="pub-year">{{ p.year }}</span>{% if p.status != "" %}<span class="pub-status">{{ p.status }}</span>{% endif %}</div>
-    <div class="pub-body">
+<h2 class="timeline-year">{{ y }} <span class="count">{{ in_year.size }}</span></h2>
+<ol class="timeline pub-timeline">
+  {% for group in pubs.groups %}{% for p in group.items %}{% if p.year == y %}
+  {% case group.key %}{% when "first_author" %}{% assign kind_label = "First author" %}{% when "coauthor" %}{% assign kind_label = "Co-author" %}{% when "preprints" %}{% if p.status != "" %}{% assign kind_label = p.status %}{% else %}{% assign kind_label = "Preprint" %}{% endif %}{% when "proceedings" %}{% assign kind_label = "Proceedings" %}{% else %}{% assign kind_label = group.title %}{% endcase %}
+  <li class="timeline-item pub-item kind-{{ group.key }}" data-filter-item data-group="{{ group.key }}" data-year="{{ p.year }}"{% if p.arxiv %} data-arxiv="{{ p.arxiv }}"{% endif %}>
     <span class="pub-title">{{ p.title }}</span>
     <span class="pub-authors">{% for a in p.authors %}{% if a.me %}<strong>{{ a.name }}</strong>{% else %}{{ a.name }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if p.et_al %}, et al.{% endif %}{% if p.me_hidden %} (incl. <strong>{{ pubs.me_name }}</strong>){% endif %}</span>
-    {% if p.venue != "" %}<span class="pub-meta"><span class="pub-venue"><em>{{ p.venue }}</em>{% if p.ref != "" %} {{ p.ref }}{% endif %}</span></span>{% endif %}
+    <span class="pub-meta"><span class="kind-tag">{{ kind_label }}</span>{% if p.venue != "" %} <span class="pub-venue"><em>{{ p.venue }}</em>{% if p.ref != "" %} {{ p.ref }}{% endif %}</span>{% endif %}</span>
     {% if p.doi or p.arxiv or p.ads %}<div class="pub-links">
       {% if p.doi %}<a class="button-small" href="https://doi.org/{{ p.doi }}">{{ doi_icon }}DOI</a>{% endif %}
       {% if p.ads %}<a class="button-small" href="{{ p.ads }}">{{ scix_icon }}SciX</a>{% endif %}
@@ -67,11 +71,10 @@ body_class: research
       {% if p.bibtex %}<button type="button" class="button-small" data-copy="{{ p.bibtex | escape }}" data-copy-message="BibTeX copied" data-js hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H6a2 2 0 0 0-2 2v3l-2 2 2 2v3a2 2 0 0 0 2 2h2M16 5h2a2 2 0 0 1 2 2v3l2 2-2 2v3a2 2 0 0 1-2 2h-2"/></svg>BibTeX</button>{% endif %}
       {% if p.abstract %}<details class="pub-abstract"><summary class="button-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>Abstract</summary><p>{{ p.abstract }}</p></details>{% endif %}
     </div>
-  </div>
   </li>
-  {% endfor %}
+  {% endif %}{% endfor %}{% endfor %}
 </ol>
 </section>
-{% endif %}{% endfor %}
+{% endfor %}
 <p class="filter-empty" data-filter-empty hidden>No papers match your search. <button type="button" class="button-small" data-filter-reset>Show all papers</button></p>
 </div>

@@ -780,48 +780,55 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
   font-weight: 400;
   font-variant-numeric: tabular-nums;
 }
-.pub-list { padding: 0; list-style: none; }
-.pub-list > li {
-  position: relative;
-  margin: 0 -14px;
-  padding: 12px 14px;
-  border-radius: 10px;
-  transition: background-color 0.2s;
-}
-.pub-list > li:hover { background: var(--surface); }
-/* Year and status in a column on the left, the paper on the right */
-.pub-list > li { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 16px; }
-.pub-side {
-  padding-right: 12px;
-  border-right: 2px solid var(--accent);
-  text-align: right;
-}
-.pub-year { display: block; font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.4; }
-.pub-status {
-  display: block;
-  margin-top: 2px;
-  color: var(--accent);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-}
-.pub-body > span { display: block; }
+/* Papers: a timeline by year, as on the Talks page. Each kind of paper has its
+   own colour on the timeline dot, its tag and its filter chip (the legend). */
+.kind-first_author { --kind: var(--series-1); }
+.kind-coauthor { --kind: var(--series-3); }
+.kind-preprints { --kind: var(--series-5); }
+.kind-proceedings { --kind: var(--series-2); }
+/* .timeline-item too, to win over the Talks dot rule further down */
+.timeline-item.pub-item::before { background: var(--kind); box-shadow: 0 0 0 1px var(--kind); }
+.pub-item > span { display: block; }
 .pub-title { font-weight: 600; }
 .pub-authors { color: var(--muted); }
 .pub-authors strong { color: var(--text); }
-.pub-meta { font-size: 0.95rem; }
-/* Buttons under each paper. The abstract is the last item and inline, so its
-   button sits on the same row and the text opens on its own row below. */
-/* Two rows under each paper: its links (DOI, arXiv, SciX), then Copy citation,
-   Copy BibTeX and Abstract */
-.pub-body > .pub-links, .pub-body > .pub-actions { display: block; margin-top: 8px; }
-.pub-body > .pub-links + .pub-actions { margin-top: 0; }
+.pub-meta { margin-top: 2px; font-size: 0.95rem; }
+.kind-tag {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 0 8px;
+  border: 1px solid color-mix(in srgb, var(--kind) 50%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--kind) 16%, transparent);
+  color: var(--text);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+.kind-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--kind);
+}
+.chip[aria-pressed="true"] .kind-dot { box-shadow: 0 0 0 1.5px var(--bg); }
+.timeline-year .count { font-size: 0.9rem; }
+/* Two rows under each paper: its links (DOI, SciX, arXiv), then Cite, BibTeX
+   and Abstract. The abstract is the last item and inline, so its button sits
+   on the same row and the text opens on its own row below. */
+.pub-item > .pub-links, .pub-item > .pub-actions { display: block; margin-top: 8px; }
+.pub-item > .pub-links + .pub-actions { margin-top: 0; }
 .pub-links > *, .pub-actions > * { margin: 0 6px 6px 0; vertical-align: middle; }
 .pub-links .button-small, .pub-actions .button-small { padding: 2px 10px; font-size: 0.8rem; }
 .pub-actions .button-small { color: var(--muted); }
 .pub-actions .button-small:hover { color: var(--accent); }
 .pub-abstract { display: inline; }
+/* A closed abstract would otherwise keep an empty line under the buttons */
+.pub-abstract:not([open])::details-content { display: none; }
 .pub-abstract summary {
   display: inline-flex;
   align-items: center;
@@ -1001,10 +1008,6 @@ thead { display: none; }
   .cards, .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 520px) {
-  .pub-list > li { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; }
-  .pub-side { padding-right: 8px; }
-  .pub-year { font-size: 1rem; }
-  .pub-status { font-size: 0.6rem; letter-spacing: 0.02em; }
   body { font-size: 16px; }
   h1 { font-size: 1.7rem; }
   .site-nav { gap: 4px 12px; }
