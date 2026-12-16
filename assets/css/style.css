@@ -1,18 +1,18 @@
 :root {
-  --bg: #fbfbf9;
+  --bg: #f8fafd;
   --surface: #ffffff;
-  --text: #1d2330;
-  --muted: #5c6577;
-  --border: #e3e5ea;
-  --accent: #23518f;
-  --accent-soft: #e9eff8;
+  --text: #141c2e;
+  --muted: #56627a;
+  --border: #dfe5ef;
+  --accent: #1d5bc4;
+  --accent-soft: #e8f0fd;
   /* Warm second colour, taken from the planet in the banner */
   --accent-2: #b8396a;
   /* Chart series, in stacking order (bottom first), shared by both charts */
-  --series-1: #23518f;
-  --series-2: #e0892e;
+  --series-1: #1d5bc4;
+  --series-2: #c56a12;
   --series-3: #1d7a6f;
-  --series-4: #7b4fb3;
+  --series-4: #c2417a;
   --shadow: 0 1px 2px rgba(20, 28, 45, 0.06), 0 8px 24px rgba(20, 28, 45, 0.08);
   /* The banner is always dark: it sits on the photo in both themes */
   --banner-bg: #0b1024;
@@ -24,36 +24,36 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0f131b;
-    --surface: #161b25;
-    --text: #e4e7ee;
-    --muted: #9aa3b5;
-    --border: #2a3140;
-    --accent: #8db4ef;
-    --accent-soft: #1c2638;
+    --bg: #0a0f1e;
+    --surface: #111a2e;
+    --text: #e6ebf5;
+    --muted: #9aa6bf;
+    --border: #24304a;
+    --accent: #7fb0ff;
+    --accent-soft: #16233f;
     --accent-2: #f08cb0;
-    --series-1: #8db4ef;
+    --series-1: #7fb0ff;
     --series-2: #f0a35e;
-    --series-3: #2a8f82;
-    --series-4: #c9a6ff;
+    --series-3: #3fb5a2;
+    --series-4: #f08cb0;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #0f131b;
-  --surface: #161b25;
-  --text: #e4e7ee;
-  --muted: #9aa3b5;
-  --border: #2a3140;
-  --accent: #8db4ef;
-  --accent-soft: #1c2638;
+  --bg: #0a0f1e;
+  --surface: #111a2e;
+  --text: #e6ebf5;
+  --muted: #9aa6bf;
+  --border: #24304a;
+  --accent: #7fb0ff;
+  --accent-soft: #16233f;
   --accent-2: #f08cb0;
-  --series-1: #8db4ef;
+  --series-1: #7fb0ff;
   --series-2: #f0a35e;
-  --series-3: #2a8f82;
-  --series-4: #c9a6ff;
+  --series-3: #3fb5a2;
+  --series-4: #f08cb0;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
 }
@@ -206,8 +206,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; 
   overflow: hidden;
   background-color: var(--banner-bg);
   background-image:
-    radial-gradient(ellipse at 20% 30%, rgba(120, 80, 200, 0.45), transparent 55%),
-    radial-gradient(ellipse at 80% 70%, rgba(40, 120, 200, 0.4), transparent 60%);
+    radial-gradient(ellipse at 20% 30%, rgba(40, 90, 200, 0.45), transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(30, 150, 210, 0.35), transparent 60%);
   color: var(--banner-text);
 }
 .banner-bg {
