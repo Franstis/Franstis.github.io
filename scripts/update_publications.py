@@ -127,14 +127,38 @@ GROUPS = [
 ]
 
 
+# What SciX last said about the token's request quota (X-RateLimit-* headers)
+QUOTA = {}
+
+
+def note_quota(headers):
+    for key in ("Limit", "Remaining", "Reset"):
+        value = headers.get(f"X-RateLimit-{key}") if headers else None
+        if value:
+            QUOTA[key.lower()] = value
+
+
+def quota_text():
+    """"612 of 5000 SciX requests left, until 06:12 UTC", or "" when unknown"""
+    if "remaining" not in QUOTA:
+        return ""
+    text = f"{QUOTA['remaining']}" + (f" of {QUOTA['limit']}" if "limit" in QUOTA else "") + " SciX requests left"
+    if QUOTA.get("reset", "").isdigit():
+        reset = datetime.datetime.fromtimestamp(int(QUOTA["reset"]), datetime.timezone.utc)
+        text += f", until {reset:%d %b %H:%M} UTC"
+    return text
+
+
 def retried(request, tries=4, wait=30):
     """JSON from a SciX request, trying again after a pause when SciX is briefly
     unavailable (server errors, rate limits, timeouts)"""
     for attempt in range(1, tries + 1):
         try:
             with urllib.request.urlopen(request, timeout=60) as resp:
+                note_quota(resp.headers)
                 return json.load(resp)
         except urllib.error.HTTPError as err:
+            note_quota(err.headers)
             if err.code < 500 and err.code != 429 or attempt == tries:
                 raise
             reason = f"HTTP {err.code}"
@@ -262,8 +286,7 @@ def fetch_citing(token, docs, refereed_bibcodes):
                     "q": f'citations(bibcode:"{bibcode}")',
                     "fl": "bibcode,author,year,property," + ",".join(ORCID_FIELDS), "rows": 2000, "start": start})
                 req = urllib.request.Request(f"{ADS_URL}?{params}", headers={"Authorization": f"Bearer {token}"})
-                with urllib.request.urlopen(req, timeout=60) as resp:
-                    body = json.load(resp)["response"]
+                body = retried(req)["response"]
                 for c in body["docs"]:
                     citing.setdefault(c.get("bibcode"), c)
                 start += len(body["docs"])
@@ -947,6 +970,8 @@ def main():
     print(f"Wrote {OUT_FILE.name}: {counts}")
     if args.tex:
         write_tex(docs, pathlib.Path(args.tex))
+    if quota_text():
+        print(f"::notice title=SciX quota::{quota_text()}")
     return 0
 
 
@@ -956,5 +981,7 @@ if __name__ == "__main__":
     except Exception as err:
         # Shown on the run's page, so the reason is visible without opening the log
         detail = f"HTTP {err.code} from {err.url}" if isinstance(err, urllib.error.HTTPError) else repr(err)
+        if quota_text():
+            detail += f" ({quota_text()})"
         print(f"::error title=Publication list not updated::{detail}")
         raise

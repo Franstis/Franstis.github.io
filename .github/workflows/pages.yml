@@ -40,8 +40,19 @@ jobs:
           token: ${{ secrets.CV_TOKEN }}
           path: _cv
 
+      # The SciX data of the last build that got it (see "Keep this SciX data"
+      # below), for when SciX refuses or is down
+      - name: Get the last SciX data
+        uses: actions/cache/restore@v4
+        with:
+          path: _scix_saved
+          key: scix-data-${{ github.run_id }}
+          restore-keys: scix-data-
+
       # Also writes the CV's publication list (_cv/publications.tex)
       - name: Update publication list from SciX
+        id: scix
+        continue-on-error: true
         env:
           ADS_TOKEN: ${{ secrets.ADS_TOKEN }}
         run: |
@@ -50,6 +61,37 @@ jobs:
           else
             python3 scripts/update_publications.py
           fi
+
+      # When SciX failed (rate limit, outage), the site is still built and
+      # deployed, with the last SciX data in place of new data; without saved
+      # data the build stops here as before
+      - name: Go back to the last SciX data
+        if: steps.scix.outcome == 'failure'
+        run: |
+          if [ ! -f _scix_saved/_data/publications.json ]; then
+            echo "::error title=No saved SciX data::SciX failed and no earlier build saved its data"
+            exit 1
+          fi
+          cp -R _scix_saved/. .
+          if [ -d _cv/.git ]; then
+            git -C _cv checkout -- publications.tex
+            git -C _cv checkout -- publications-extra.tex 2>/dev/null || true
+          fi
+          echo "::warning title=Publications not refreshed::SciX failed (see the error above); the site uses the papers, metrics and networks of the last build that got them"
+
+      - name: Keep this SciX data for later builds
+        if: steps.scix.outcome == 'success'
+        run: |
+          mkdir -p _scix_saved/_data _scix_saved/assets/data
+          cp _data/publications.json _data/networks.json _scix_saved/_data/
+          cp assets/data/scix-*-network.json _scix_saved/assets/data/
+
+      - name: Save this SciX data
+        if: steps.scix.outcome == 'success'
+        uses: actions/cache/save@v4
+        with:
+          path: _scix_saved
+          key: scix-data-${{ github.run_id }}
 
       # New codes and data on Zenodo (by ORCID), CDS catalogues SciX lists for the
       # papers, and the GitHub, Zenodo and CDS links in the papers' data availability
