@@ -792,8 +792,11 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
 .pub-meta { font-size: 0.95rem; }
 /* Buttons under each paper. The abstract is the last item and inline, so its
    button sits on the same row and the text opens on its own row below. */
-.pub-list li > .pub-actions { display: block; margin-top: 8px; }
-.pub-actions > * { margin: 0 6px 6px 0; vertical-align: middle; }
+/* Two rows under each paper: its links (DOI, arXiv, SciX), then Copy citation,
+   Copy BibTeX and Abstract */
+.pub-list li > .pub-links, .pub-list li > .pub-actions { display: block; margin-top: 8px; }
+.pub-list li > .pub-links + .pub-actions { margin-top: 0; }
+.pub-links > *, .pub-actions > * { margin: 0 6px 6px 0; vertical-align: middle; }
 .pub-abstract { display: inline; }
 .pub-abstract summary {
   display: inline-flex;
