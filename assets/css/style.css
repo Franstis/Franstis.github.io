@@ -821,7 +821,7 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
 .release-title { font-weight: 600; }
 .release-item > .pub-links { margin-top: 8px; }
 /* .timeline-item too, to win over the Talks dot rule further down */
-.timeline-item.pub-item::before { background: var(--kind); box-shadow: 0 0 0 1px var(--kind); }
+.timeline-item.pub-item::before { top: 14px; background: var(--kind); box-shadow: 0 0 0 1px var(--kind); }
 .pub-item > span { display: block; }
 .pub-title { font-weight: 600; }
 .pub-authors { color: var(--muted); }
@@ -911,11 +911,13 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
   background: var(--border);
 }
 .timeline-item { position: relative; margin: 0; padding: 10px 0 14px; }
+/* The dot is 20px across with its border: centred on the 2px line (7px from
+   the list's edge) and on the first line of text */
 .timeline-item::before {
   content: "";
   position: absolute;
-  left: -26px;
-  top: 17px;
+  left: -29px;
+  top: 15px;
   width: 14px;
   height: 14px;
   border: 3px solid var(--bg);
