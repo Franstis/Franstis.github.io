@@ -657,7 +657,7 @@ def year_chart(key, title, unit, note, types, per_year, detail=None, prefix=None
         "types": [{"key": types[i][0], "label": types[i][1]} for i in shown],
         "ticks": [{"value": t, "pct": pct(t, top)} for t in axis(top)],
         "years": [{
-            "year": y, "label": label(y), "partial": y == this_year,
+            "year": y, "label": label(y), "partial": y >= this_year,
             "count": sum(per_year[y]), "bar_pct": pct(sum(per_year[y]), top),
             # Top segment first, as the bar is drawn from the top down
             "segments": [{"key": types[i][0], "short": types[i][2], "count": per_year[y][i],
@@ -703,7 +703,7 @@ def h_chart(cited, years, h_index=None):
             f"{round(100 * (i + 0.5) / n, 2)},{round(100 - pct(values[y][j], top), 2)}" for i, y in enumerate(years))}
             for j, (k, _, _) in enumerate(H_TYPES)],
         "years": [{
-            "year": y, "label": label(y), "partial": y == this_year, "count": values[y][0],
+            "year": y, "label": label(y), "partial": y >= this_year, "count": values[y][0],
             "bar_pct": pct(max(values[y]), top),
             "segments": [{"key": k, "short": short, "count": values[y][j], "pct": pct(values[y][j], top)}
                          for j, (k, _, short) in enumerate(H_TYPES)],
@@ -722,7 +722,13 @@ def charts(grouped, citations=None, h_index=None, reads=None, cited_years=None):
                 papers.setdefault(int(item["year"]), [0, 0])[kind] += 1
     if not papers:
         return None
-    years = range(min(papers), max(max(papers), datetime.date.today().year) + 1)
+    # Run to the latest year with anything in it: a citing paper can already be
+    # dated next year (a January issue), and its citation would drop out otherwise
+    later = [y for counts in (citations or {}).values() for y, n in counts.items() if n]
+    later += [y for counts in (reads or {}).values() for y, n in counts.items() if n]
+    if cited_years is not None:
+        later += [y for rows in cited_years["cites"].values() for y, _, _ in rows]
+    years = range(min(papers), max([*papers, datetime.date.today().year, *later]) + 1)
     total = sum(sum(c) for c in papers.values())
     out = [year_chart("papers", "Papers per year", {"one": "paper", "many": "papers"},
                       f"{total} in total", PAPER_TYPES, {y: papers.get(y, [0, 0]) for y in years})]
