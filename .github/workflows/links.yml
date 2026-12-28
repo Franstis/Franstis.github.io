@@ -59,3 +59,14 @@ jobs:
           grep -h 'TIMEOUT' lychee/out.md 2>/dev/null | grep -o 'https\?://[^>]*' | sort -u | while read -r url; do
             echo "::warning title=Link did not answer::$url (the site may be down; the link is checked again next week)"
           done
+
+      # The summary page needs a GitHub sign-in; these show on the run itself
+      # (GitHub keeps the first 10)
+      - name: Name the broken links
+        if: failure()
+        run: |
+          grep -hE '^\* \[(ERROR|[0-9]+)\]' lychee/out.md 2>/dev/null \
+            | sed -E 's/^\* \[([^]]*)\] <([^>]*)>( \(at [^)]*\))?( \| )?/\2 (\1) /; s/%/%25/g' \
+            | sort -u -k1,1 | while read -r line; do
+            echo "::error title=Broken link::$line"
+          done
