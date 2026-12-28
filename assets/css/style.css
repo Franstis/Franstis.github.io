@@ -14,6 +14,11 @@
   --series-3: #0fa58a;
   --series-4: #c08a00;
   --series-5: #d94f8c;
+  /* Kinds of paper: none of them a chart colour, as both share the Publications page */
+  --paper-first: #7f1d3f;
+  --paper-coauthor: #80840f;
+  --paper-preprint: #b84fd0;
+  --paper-proceedings: #5f6875;
   --shadow: 0 1px 2px rgba(20, 28, 45, 0.06), 0 8px 24px rgba(20, 28, 45, 0.08);
   /* The banner is always dark: it sits on the photo in both themes */
   --banner-bg: #0b1024;
@@ -39,6 +44,10 @@
     --series-3: #1fb193;
     --series-4: #c8901f;
     --series-5: #e5679b;
+    --paper-first: #f0609a;
+    --paper-coauthor: #d3d955;
+    --paper-preprint: #a45cf0;
+    --paper-proceedings: #c9ced6;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -58,6 +67,10 @@
   --series-3: #1fb193;
   --series-4: #c8901f;
   --series-5: #e5679b;
+  --paper-first: #f0609a;
+  --paper-coauthor: #d3d955;
+  --paper-preprint: #a45cf0;
+  --paper-proceedings: #c9ced6;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
@@ -784,10 +797,10 @@ svg.show-links.focus .net-labels text:not(.on) { opacity: 0.35; }
 }
 /* Papers: a timeline by year, as on the Talks page. Each kind of paper has its
    own colour on the timeline dot, its tag and its filter chip (the legend). */
-.kind-first_author { --kind: var(--series-1); }
-.kind-coauthor { --kind: var(--series-3); }
-.kind-preprints { --kind: var(--series-5); }
-.kind-proceedings { --kind: var(--series-2); }
+.kind-first_author { --kind: var(--paper-first); }
+.kind-coauthor { --kind: var(--paper-coauthor); }
+.kind-preprints { --kind: var(--paper-preprint); }
+.kind-proceedings { --kind: var(--paper-proceedings); }
 .kind-code { --kind: var(--series-1); }
 .kind-data { --kind: var(--series-3); }
 .kind-oral { --kind: var(--accent); }
