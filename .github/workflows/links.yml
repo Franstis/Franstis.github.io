@@ -33,7 +33,8 @@ jobs:
       # Google Scholar and Scopus block them entirely, so they are skipped. So is
       # SciX: it asks for a human check and answers 405 to every address, even
       # one that does not exist. CDS drops the checker's connections, though its
-      # pages open normally.
+      # pages open normally. UODO's server leaves out part of its certificate
+      # chain, which browsers fill in and the checker does not.
       - name: Check every link on those pages
         uses: lycheeverse/lychee-action@v2
         with:
@@ -46,6 +47,7 @@ jobs:
             --exclude 'scopus\.com'
             --exclude 'scixplorer\.org'
             --exclude 'cdsarc\.cds\.unistra\.fr'
+            --exclude 'uodo\.gov\.pl'
             --user-agent 'Mozilla/5.0 (link check for franstis.github.io)'
             ${{ steps.pages.outputs.list }}
           format: markdown
