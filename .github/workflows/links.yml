@@ -30,7 +30,10 @@ jobs:
 
       # 403 and 429: publishers' sites (doi.org links) and Scopus turn away
       # automated checks, which says nothing about the link itself.
-      # Google Scholar and Scopus block them entirely, so they are skipped.
+      # Google Scholar and Scopus block them entirely, so they are skipped. So is
+      # SciX: it asks for a human check and answers 405 to every address, even
+      # one that does not exist. CDS drops the checker's connections, though its
+      # pages open normally.
       - name: Check every link on those pages
         uses: lycheeverse/lychee-action@v2
         with:
@@ -41,6 +44,8 @@ jobs:
             --accept '200..=299,403,429'
             --exclude 'scholar\.google\.com'
             --exclude 'scopus\.com'
+            --exclude 'scixplorer\.org'
+            --exclude 'cdsarc\.cds\.unistra\.fr'
             --user-agent 'Mozilla/5.0 (link check for franstis.github.io)'
             ${{ steps.pages.outputs.list }}
           format: markdown
